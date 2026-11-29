@@ -685,5 +685,15 @@ window.FELADVANYOK = [
       { "level": 3, "title": "Sírunk tőle", "words": ["Hagyma", "Szomorú film", "Gyász", "Könnygáz"] },
       { "level": 4, "title": "A sejt részei", "words": ["Mag", "Fal", "Riboszóma", "Vakuólum"] }
     ]
+  },
+  {
+    "id": "rsz-069",
+    "start": "2026-11-30",
+    "groups": [
+      { "level": 1, "title": "Operák", "words": ["Carmen", "Bánk bán", "Aida", "Traviata"] },
+      { "level": 2, "title": "Igekötők", "words": ["Vissza", "Ki", "Ide", "Szét"] },
+      { "level": 3, "title": "Rugó van benne", "words": ["Egérfogó", "Tűzőgép", "Trambulin", "Ruhacsipesz"] },
+      { "level": 4, "title": "Sakk-kifejezések", "words": ["Patt", "Gambit", "Sáncolás", "Remi"] }
+    ]
   }
 ];
