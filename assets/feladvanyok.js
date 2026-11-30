@@ -695,5 +695,15 @@ window.FELADVANYOK = [
       { "level": 3, "title": "Rugó van benne", "words": ["Egérfogó", "Tűzőgép", "Trambulin", "Ruhacsipesz"] },
       { "level": 4, "title": "Sakk-kifejezések", "words": ["Patt", "Gambit", "Sáncolás", "Remi"] }
     ]
+  },
+  {
+    "id": "rsz-070",
+    "start": "2026-12-01",
+    "groups": [
+      { "level": 1, "title": "Őshonos magyar állatfajták", "words": ["Mangalica", "Racka", "Cigája", "Mudi"] },
+      { "level": 2, "title": "Azahriah-dalok", "words": ["Mind1", "Várnék", "Rét", "Pannónia"] },
+      { "level": 3, "title": "A gyökerét esszük", "words": ["Répa", "Torma", "Cékla", "Batáta"] },
+      { "level": 4, "title": "Karácsonyi sütemények", "words": ["Bejgli", "Zserbó", "Linzer", "Mézeskalács"] }
+    ]
   }
 ];
