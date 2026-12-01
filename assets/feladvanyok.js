@@ -705,5 +705,15 @@ window.FELADVANYOK = [
       { "level": 3, "title": "A gyökerét esszük", "words": ["Répa", "Torma", "Cékla", "Batáta"] },
       { "level": 4, "title": "Karácsonyi sütemények", "words": ["Bejgli", "Zserbó", "Linzer", "Mézeskalács"] }
     ]
+  },
+  {
+    "id": "rsz-071",
+    "start": "2026-12-02",
+    "groups": [
+      { "level": 1, "title": "Magyar valóságshow-k", "words": ["Való Világ", "Nyerő Páros", "Ázsia Expressz", "Exatlon"] },
+      { "level": 2, "title": "A Duna mellékfolyói", "words": ["Vág", "Száva", "Inn", "Ipoly"] },
+      { "level": 3, "title": "Programozási nyelvek", "words": ["Python", "Java", "R", "Swift"] },
+      { "level": 4, "title": "Hím állatok neve", "words": ["Kan", "Bak", "Gácsér", "Kandúr"], "note": "kan = hím disznó, bak = hím kecske, gácsér = hím kacsa, kandúr = hím macska" }
+    ]
   }
 ];
