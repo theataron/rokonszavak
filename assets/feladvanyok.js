@@ -715,5 +715,15 @@ window.FELADVANYOK = [
       { "level": 3, "title": "Programozási nyelvek", "words": ["Python", "Java", "R", "Swift"] },
       { "level": 4, "title": "Hím állatok neve", "words": ["Kan", "Bak", "Gácsér", "Kandúr"], "note": "kan = hím disznó, bak = hím kecske, gácsér = hím kacsa, kandúr = hím macska" }
     ]
+  },
+  {
+    "id": "rsz-072",
+    "start": "2026-12-03",
+    "groups": [
+      { "level": 1, "title": "A forintbankjegyek arcai", "words": ["Rákóczi", "Mátyás", "Bethlen", "Deák"] },
+      { "level": 2, "title": "Gyerekkori fertőző betegségek", "words": ["Mumpsz", "Kanyaró", "Rubeola", "Skarlát"] },
+      { "level": 3, "title": "Tojás kell hozzá", "words": ["Habcsók", "Piskóta", "Carbonara", "Panír"] },
+      { "level": 4, "title": "Tájnyelvi zöldségnevek", "words": ["Pityóka", "Paszuly", "Murok", "Kolompér"], "note": "pityóka, kolompér = krumpli; paszuly = bab; murok = sárgarépa" }
+    ]
   }
 ];
