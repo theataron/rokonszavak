@@ -180,6 +180,61 @@
     var t = $("toast");
     toastTimer = setTimeout(function () { t.hidden = true; }, Math.max(0, 3000 - (Date.now() - toastShownAt)));
   }
+  /* Mikulás-effekt: sapka a csoport címén, hóesés, és a csomag tartalma a saját szavára pottyan.
+     mikulasEffekt(card, animate) — card = a megfejtett csoport .family eleme. */
+  var MK_SVG = {
+    sapka: '<svg viewBox="0 0 26 24"><path d="M3 19C5 9 11 3 18 4c3 .5 5 3 4.5 7" fill="#D7263D"/><path d="M18 4c3 .5 5 3 4.5 7" fill="none" stroke="#A81B2E" stroke-width="1.2"/><circle cx="22.5" cy="12.5" r="3" fill="#fff"/><rect x="1" y="17" width="20" height="6" rx="3" fill="#fff"/></svg>',
+    pehely: '<svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M10 1v18M2.2 5.5l15.6 9M2.2 14.5l15.6-9"/><path d="M7.5 2.8 10 5l2.5-2.2M7.5 17.2 10 15l2.5 2.2" stroke-width="1.5"/></svg>',
+    mandarin: '<svg viewBox="0 0 26 26"><circle cx="13" cy="15" r="10" fill="#F28C28"/><circle cx="9.5" cy="11.5" r="2.6" fill="#FFB866"/><path d="M13 6c1-3 4-4 7-3-1 3-4 4-7 3z" fill="#3E9B4F"/><path d="M13 6V4.5" stroke="#5B3A1E" stroke-width="1.4" stroke-linecap="round"/></svg>',
+    dio: '<svg viewBox="0 0 26 26"><ellipse cx="13" cy="13.5" rx="9.5" ry="10.5" fill="#B07A45"/><path d="M13 3.5v20" stroke="#6E4A24" stroke-width="1.4"/><path d="M6 9c2 1 3 3 2 5M7 17c2-1 3 0 4 2M20 9c-2 1-3 3-2 5M19 17c-2-1-3 0-4 2" fill="none" stroke="#7E5530" stroke-width="1.2" stroke-linecap="round"/></svg>',
+    mogyoro: '<svg viewBox="0 0 26 26"><path d="M13 3c6 0 9 6 9 11a9 9 0 0 1-18 0c0-5 3-11 9-11z" fill="#9C5F2E"/><path d="M5.2 11c2-2.5 4.6-3.6 7.8-3.6s5.8 1.1 7.8 3.6C19 6 16.5 3 13 3S7 6 5.2 11z" fill="#E2BE86"/><path d="M13 2v2" stroke="#5B3A1E" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="9" cy="16" rx="1.6" ry="3" fill="#B8783F"/></svg>',
+    virgacs: '<svg viewBox="0 0 26 26" fill="none" stroke-linecap="round"><g stroke="#C9A227" stroke-width="2.2"><path d="M13 25 13 2M13 25 7 3M13 25 19 3M13 25 3.5 7M13 25 22.5 7"/><path d="M10 10 7.5 8M16 10l2.5-2M11.5 6 10 4.5M14.5 6 16 4.5"/></g><path d="M8.5 17.5h9" stroke="#D7263D" stroke-width="3"/><path d="M13 17.5c-3-3-6-2-5 0s4 1 5 0c1 1 4 2 5 0s-2-3-5 0z" fill="#D7263D"/><path d="M13 17.5 10.5 22M13 17.5l2.5 4.5" stroke="#D7263D" stroke-width="1.6"/></svg>'
+  };
+  var MK_TARGY = { "virgács": "virgacs", "mandarin": "mandarin", "dió": "dio", "mogyoró": "mogyoro" };
+
+  function mikulasEffekt(card, animate) {
+    var title = card.querySelector(".family-title");
+    if (title && !title.querySelector(".mk-sapka")) {
+      var sapka = document.createElement("span");
+      sapka.className = "mk-sapka"; sapka.setAttribute("aria-hidden", "true");
+      sapka.innerHTML = MK_SVG.sapka;
+      title.insertBefore(sapka, title.firstChild);
+    }
+    if (!animate) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    /* A kártya a következő képkockában kerül a helyére, addig nincs mérete */
+    requestAnimationFrame(function () {
+      var reteg = document.createElement("div");
+      reteg.className = "mk-reteg"; reteg.setAttribute("aria-hidden", "true");
+      var h = card.offsetHeight;
+      for (var i = 0; i < 16; i++) {
+        var p = document.createElement("span");
+        p.className = "mk-pehely"; p.innerHTML = MK_SVG.pehely;
+        p.style.left = (4 + Math.random() * 92) + "%";
+        p.style.setProperty("--meret", (8 + Math.random() * 7).toFixed(1) + "px");
+        p.style.setProperty("--kesik", (Math.random() * 1.1).toFixed(2) + "s");
+        p.style.setProperty("--ido", (1.8 + Math.random() * 1.2).toFixed(2) + "s");
+        p.style.setProperty("--sodr", (Math.random() * 36 - 18).toFixed(0) + "px");
+        p.style.setProperty("--h", (h + 6) + "px");
+        reteg.appendChild(p);
+      }
+      var szavak = card.querySelectorAll(".family-words span");
+      Array.prototype.forEach.call(szavak, function (s, i) {
+        var nev = MK_TARGY[s.textContent.trim().toLowerCase()];
+        if (!nev) return;
+        var t = document.createElement("span");
+        t.className = "mk-targy"; t.innerHTML = MK_SVG[nev];
+        var y = s.offsetTop - 26 - 1;
+        t.style.left = (s.offsetLeft + s.offsetWidth / 2) + "px";
+        t.style.top = y + "px";
+        t.style.setProperty("--innen", -(y + 60) + "px");
+        t.style.setProperty("--kesik", (0.15 + i * 0.14).toFixed(2) + "s");
+        reteg.appendChild(t);
+      });
+      card.appendChild(reteg);
+      setTimeout(function () { if (reteg.parentNode) reteg.parentNode.removeChild(reteg); }, 4200);
+    });
+  }
   function familyCard(group, animate) {
     var card = document.createElement("section");
     card.className = "family" + (animate ? " animate" : "");
@@ -191,6 +246,10 @@
       '<div class="tree" aria-hidden="true"><i></i><i></i><i></i><i></i></div>' +
       '<p class="family-words">' + group.words.map(function (w) { return '<span style="--betuk:' + Array.from(w).length + '">' + esc(w) + "</span>"; }).join("") + "</p>" +
       (group.note ? '<p class="family-note">' + esc(group.note) + "</p>" : "");
+    /* Mikulás napja (rsz-075): sapka a csoport címén; az animáció csak akkor fut, ha a játékos fejtette meg. */
+    if (puzzle && String(puzzle.id) === "rsz-075" && group.level === 1) {
+      mikulasEffekt(card, animate && state && state.solved.indexOf(puzzle.groups.indexOf(group)) > -1);
+    }
     return card;
   }
   function render(newlySolved) {
