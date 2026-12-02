@@ -478,7 +478,7 @@ def build_puzzle_page(p, solved_day):
         for g in sorted(p["groups"], key=lambda g: g["level"]):
             note = (' <span class="megj">%s</span>' % esc(g["note"])) if g.get("note") else ""
             items.append('<li><span class="cim">%d. szint – %s:</span> %s%s</li>'
-                         % (g["level"], esc(g["title"]), esc(", ".join(g["words"])), note))
+                         % (g["level"], esc(g["title"]), esc(", ".join(w.replace("|", "") for w in g["words"])), note))
         solution = """
   <details class="megoldas">
     <summary>Megoldás megjelenítése (spoiler)</summary>

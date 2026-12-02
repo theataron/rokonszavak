@@ -150,6 +150,10 @@ def read_workbook(path=XLSX):
             order.append(pid)
         group = {"level": level, "title": get("kategoria"),
                  "words": [get("szo%d" % i) for i in range(1, 5)]}
+        for w in group["words"]:
+            if "|" in w and (w.startswith("|") or w.endswith("|") or "||" in w):
+                errors.append("%s: a(z) „%s” szóban a | jel (a sortörés helye a csempén) csak két betű között "
+                              "állhat, pl. Csillag|szóró." % (where, w))
         if get("megjegyzes"):
             group["note"] = get("megjegyzes")
         groups_by_id[pid].append((n, start, group))
@@ -165,7 +169,7 @@ def read_workbook(path=XLSX):
         levels = sorted(g["level"] for _, _, g in entries if g["level"])
         if len(entries) == 4 and levels != [1, 2, 3, 4] and len(levels) == 4:
             errors.append("%s: minden szintből (1–4) pontosan egy kell, most: %s." % (pid, ", ".join(map(str, levels))))
-        words = [w.lower() for _, _, g in entries for w in g["words"] if w]
+        words = [w.replace("|", "").lower() for _, _, g in entries for w in g["words"] if w]
         for w in sorted({w for w in words if words.count(w) > 1}):
             errors.append("%s: a(z) „%s” szó többször is szerepel a feladványban." % (pid, w))
         puzzles.append({"id": pid, "start": min(starts) if starts else None,

@@ -6,6 +6,19 @@
 (function () {
   var CFG = window.RSZ || { mode: "aktualis" };
   var PUZZLES = (window.FELADVANYOK || []).slice().sort(function (a, b) { return a.start < b.start ? -1 : 1; });
+  /* Sortörés helye: a munkafüzetben „Csillag|szóró” azt jelenti, hogy a csempén ott törjön a szó.
+     A jelet itt rögtön levesszük, a játék mindenhol a jel nélküli szót használja; a részeket a TORES őrzi. */
+  var TORES = {};
+  PUZZLES.forEach(function (p) {
+    p.groups.forEach(function (g) {
+      g.words = g.words.map(function (w) {
+        if (w.indexOf("|") === -1) return w;
+        var tiszta = w.split("|").join("");
+        TORES[tiszta] = w.split("|");
+        return tiszta;
+      });
+    });
+  });
   var MAX_MISTAKES = 4;
   var STORAGE_KEY = "rokonszavak-v1";
   var MONTHS = ["január","február","március","április","május","június","július","augusztus","szeptember","október","november","december"];
@@ -267,10 +280,14 @@
       state.order.filter(function (w) { return solvedWords.indexOf(w) === -1; }).forEach(function (word) {
         var b = document.createElement("button");
         var len = Array.from(word).length;
-        b.type = "button"; b.className = "tile"; b.textContent = word;
+        var reszek = TORES[word];
+        b.type = "button"; b.className = "tile";
+        /* Jelölt törésnél csak a jelölt helyen törhet (<wbr>), nem bárhol. */
+        if (reszek) b.innerHTML = reszek.map(esc).join("<wbr>"); else b.textContent = word;
         b.dataset.word = word; b.dataset.meret = len <= 8 ? "s" : len <= 9 ? "m" : len <= 12 ? "l" : "xl";
-        /* Betűk egy sorban: 10-ig egy sor, fölötte két sor. A CSS ebből számolja a betűméretet. */
-        b.style.setProperty("--betuk", len <= 10 ? len : Math.ceil(len / 2));
+        /* Betűk egy sorban: 10-ig egy sor, fölötte két sor (jelölt törésnél a leghosszabb rész). A CSS ebből számolja a betűméretet. */
+        var sorban = len <= 10 ? len : reszek ? Math.max.apply(null, reszek.map(function (r) { return Array.from(r).length; })) : Math.ceil(len / 2);
+        b.style.setProperty("--betuk", sorban);
         b.setAttribute("aria-pressed", selected.indexOf(word) > -1 ? "true" : "false");
         b.addEventListener("click", function () { toggle(word, b); });
         grid.appendChild(b);

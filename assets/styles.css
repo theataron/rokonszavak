@@ -95,7 +95,8 @@ main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:26px 16px 36px}
 /* Rounded rectangles (radius 18px, never below 14px). Font size comes from data-meret (set from the word length in jatek.js):
    s = 1–8, m = 9 letters on one line; l = 10–12 (10 still on one line, 11–12 on two), xl = 13+ letters on two lines. --tile-max is the largest size,
    and where the tile is narrower the size shrinks so that --betuk letters (per line, set in jatek.js) still fit.
-   Pure CSS, nothing is measured. Breaks may fall anywhere, never with a hyphen. */
+   Pure CSS, nothing is measured. Breaks may fall anywhere, never with a hyphen, unless the workbook marks the
+   break point with | (e.g. Csillag|szóró): then jatek.js puts a <wbr> there and the word breaks only at that point. */
 .tile{--tile-max:17px;height:78px;min-width:0;display:flex;align-items:center;justify-content:center;padding:6px 3px;border:1px solid var(--tile-szegely);border-radius:18px;background:var(--tile);box-shadow:var(--tile-melyseg);font-weight:700;font-size:var(--tile-max);line-height:1.1;text-align:center;text-transform:uppercase;letter-spacing:0;hyphens:none;-webkit-hyphens:none;overflow-wrap:anywhere;overflow:hidden;cursor:pointer;transition:background-color .12s ease,transform .1s ease}
 .tile[data-meret="m"]{--tile-max:15px}
 .tile[data-meret="l"]{--tile-max:14px}
