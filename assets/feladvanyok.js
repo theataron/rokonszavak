@@ -725,5 +725,15 @@ window.FELADVANYOK = [
       { "level": 3, "title": "Tojás kell hozzá", "words": ["Habcsók", "Piskóta", "Carbonara", "Panír"] },
       { "level": 4, "title": "Tájnyelvi zöldségnevek", "words": ["Pityóka", "Paszuly", "Murok", "Kolompér"], "note": "pityóka, kolompér = krumpli; paszuly = bab; murok = sárgarépa" }
     ]
+  },
+  {
+    "id": "rsz-073",
+    "start": "2026-12-04",
+    "groups": [
+      { "level": 1, "title": "Sertéshúsrészek", "words": ["Tarja", "Karaj", "Dagadó", "Csülök"] },
+      { "level": 2, "title": "Kereke van", "words": ["Talicska", "Görkorcsolya", "Irodaszék", "Babakocsi"] },
+      { "level": 3, "title": "Egyházi zenei műfajok", "words": ["Mise", "Passió", "Rekviem", "Oratórium"] },
+      { "level": 4, "title": "Szabó Magda regényei", "words": ["Freskó", "Abigél", "Für Elise", "Pilátus"] }
+    ]
   }
 ];
