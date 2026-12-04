@@ -735,5 +735,15 @@ window.FELADVANYOK = [
       { "level": 3, "title": "Egyházi zenei műfajok", "words": ["Mise", "Passió", "Rekviem", "Oratórium"] },
       { "level": 4, "title": "Szabó Magda regényei", "words": ["Freskó", "Abigél", "Für Elise", "Pilátus"] }
     ]
+  },
+  {
+    "id": "rsz-074",
+    "start": "2026-12-05",
+    "groups": [
+      { "level": 1, "title": "Magyar tésztafélék", "words": ["Tarhonya", "Csipetke", "Nokedli", "Lebbencs"] },
+      { "level": 2, "title": "Nevezetes magyar csaták", "words": ["Mohács", "Muhi", "Pákozd", "Segesvár"], "note": "Muhi 1241, Mohács 1526, Pákozd 1848, Segesvár 1849" },
+      { "level": 3, "title": "Égitestek", "words": ["Vörös óriás", "Pulzár", "Üstökös", "Kisbolygó"] },
+      { "level": 4, "title": "Csontok", "words": ["Üllő", "Kengyel", "Borda", "Lapocka"], "note": "Az üllő és a kengyel a középfülben, a lapocka a vállban van" }
+    ]
   }
 ];
