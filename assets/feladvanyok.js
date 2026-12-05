@@ -745,5 +745,15 @@ window.FELADVANYOK = [
       { "level": 3, "title": "Égitestek", "words": ["Vörös óriás", "Pulzár", "Üstökös", "Kisbolygó"] },
       { "level": 4, "title": "Csontok", "words": ["Üllő", "Kengyel", "Borda", "Lapocka"], "note": "Az üllő és a kengyel a középfülben, a lapocka a vállban van" }
     ]
+  },
+  {
+    "id": "rsz-075",
+    "start": "2026-12-06",
+    "groups": [
+      { "level": 1, "title": "A mikuláscsomagban", "words": ["Virgács", "Mandarin", "Dió", "Mogyoró"] },
+      { "level": 2, "title": "Görög mitológiai szörnyek", "words": ["Hidra", "Kerberosz", "Küklopsz", "Medúza"] },
+      { "level": 3, "title": "Szikrát ad", "words": ["Csillagszóró", "Öngyújtó", "Kovakő", "Flex"] },
+      { "level": 4, "title": "Klasszikus magyar márkák", "words": ["Ikarus", "Lehel", "Csepel", "Tungsram"], "note": "Ikarus busz, Lehel hűtő, Csepel kerékpár, Tungsram izzó" }
+    ]
   }
 ];
