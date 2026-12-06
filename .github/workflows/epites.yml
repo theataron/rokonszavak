@@ -33,6 +33,10 @@ jobs:
 
       - name: Oldalak építése
         run: python build.py
+        env:
+          # A feladványnaptár feltöltéséhez kell. Ha a titkos változó nincs
+          # beállítva, a feltöltés kimarad, az építés ettől nem áll meg.
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
 
       - name: Változások mentése
         run: |

@@ -15,13 +15,16 @@ A napi valtast nem ez csinalja: a bongeszo valasztja ki a mai feladvanyt
 (budapesti ido szerint) az assets/feladvanyok.js-bol.
 A "mai datum" mindig a budapesti datum, akarhol fut a script.
 """
-import hashlib, json, os, sys, shutil
+import hashlib, json, os, sys, shutil, urllib.request
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "scripts"))
 import xlsx_to_js
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://rokonszavak.hu"
+# A feladvanynaptar ide kerul fel, hogy a szerver ellenorizni tudja,
+# a bekuldott eredmeny valoban a futo feladvanyhoz tartozik-e.
+ADATBAZIS = "https://xtppdswqljtsfyxvxwix.supabase.co"
 MONTHS = ["január", "február", "március", "április", "május", "június",
           "július", "augusztus", "szeptember", "október", "november", "december"]
 WEEKDAYS = ["hétfő", "kedd", "szerda", "csütörtök", "péntek", "szombat", "vasárnap"]
@@ -462,6 +465,44 @@ def build_privacy():
     write("adatvedelem/index.html", html)
 
 
+def sync_feladvanyok(puzzles):
+    """Feltolti a feladvanyok azonositoit es kezdodatumait az adatbazisba.
+
+    Ebbol tudja a szerver, melyik feladvany fut eppen, es dobja vissza a mas
+    napra bekuldott eredmenyeket. A tabla kivulrol nem olvashato, es csak
+    azonositot es datumot tartalmaz, feladvanyszavakat nem.
+
+    Csak akkor fut, ha a SUPABASE_SERVICE_KEY kornyezeti valtozo be van
+    allitva (ezt a GitHub Actions adja a repo titkos valtozojabol). Helyi
+    futtatasnal kimarad. Halozati vagy szerverhiba NEM allitja meg az epitest.
+    """
+    key = os.environ.get("SUPABASE_SERVICE_KEY", "").strip()
+    if not key:
+        print("Feladványnaptár: nincs SUPABASE_SERVICE_KEY, kihagyva.")
+        return
+    rows = [{"feladvany_id": str(p["id"]), "kezdet": p["start"]} for p in puzzles]
+    if not rows:
+        print("Feladványnaptár: nincs mit feltölteni.")
+        return
+    req = urllib.request.Request(
+        ADATBAZIS + "/rest/v1/feladvanyok",
+        data=json.dumps(rows, ensure_ascii=False).encode("utf-8"),
+        method="POST",
+        headers={
+            "apikey": key,
+            "Authorization": "Bearer " + key,
+            "Content-Type": "application/json",
+            # mar letezo azonositonal frissit, nem hibaval all le
+            "Prefer": "resolution=merge-duplicates,return=minimal",
+        })
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            print("Feladványnaptár: %d feladvány feltöltve (HTTP %s)." % (len(rows), r.status))
+    except Exception as e:
+        print("Feladványnaptár: a feltöltés nem sikerült (%s)." % e)
+        print("   Az építés ettől nem állt meg, az oldal rendben elkészült.")
+
+
 def build_puzzle_page(p, solved_day):
     start = d(p["start"])
     label = "%d. %s" % (start.year, day_label(start))
@@ -590,6 +631,7 @@ def main():
         build_puzzle_page(p, solved_day=(d(p["start"]) < ma))
     build_sitemap(published)
     build_404()
+    sync_feladvanyok(all_puzzles)
     print("Kész.")
     xlsx_to_js.report(all_puzzles, ma)
 
