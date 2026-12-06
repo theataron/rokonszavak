@@ -755,5 +755,15 @@ window.FELADVANYOK = [
       { "level": 3, "title": "Szikrát ad", "words": ["Csillagszóró", "Öngyújtó", "Kovakő", "Flex"] },
       { "level": 4, "title": "Klasszikus magyar márkák", "words": ["Ikarus", "Lehel", "Csepel", "Tungsram"], "note": "Ikarus busz, Lehel hűtő, Csepel kerékpár, Tungsram izzó" }
     ]
+  },
+  {
+    "id": "rsz-076",
+    "start": "2026-12-07",
+    "groups": [
+      { "level": 1, "title": "Ragadozó madarak", "words": ["Sólyom", "Ölyv", "Héja", "Vércse"] },
+      { "level": 2, "title": "Hormonok", "words": ["Inzulin", "Kortizol", "Ösztrogén", "Adrenalin"] },
+      { "level": 3, "title": "Nemzeti zászlón látható", "words": ["Juharlevél", "Cédrus", "Félhold", "Kereszt"], "note": "Kanada, Libanon, Törökország, Svájc" },
+      { "level": 4, "title": "Kosztolányi Dezső művei", "words": ["Pacsirta", "Édes Anna", "Számadás", "Mák"] }
+    ]
   }
 ];
