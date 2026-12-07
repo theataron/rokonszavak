@@ -177,10 +177,14 @@ DIALOG = """<dialog id="dialog" aria-labelledby="modal-title">
   <div class="modal-body">
     <h2 class="modal-title" id="modal-title"></h2>
     <p class="modal-sub" id="modal-sub"></p>
+    <p class="szakasz-cim" id="modal-szakasz" hidden>Statisztika</p>
+    <div id="modal-osszevetes"></div>
     <div class="stats" id="modal-stats"></div>
-    <p class="dist-title">Megfejtések tévedések szerint</p>
+    <p class="globalis" id="modal-globalis" hidden></p>
+    <p class="dist-title" id="modal-dist-title">Megfejtések tévedések szerint</p>
     <div id="modal-dist"></div>
     <p class="modal-note" id="modal-note"></p>
+    <div id="modal-beallitas"></div>
     <p class="modal-cta" id="modal-cta" hidden>Hívd ki a barátaidat!</p>
     <div class="modal-actions">
       <button class="btn btn-primary" id="btn-share" type="button">Eredmény megosztása</button>
@@ -211,10 +215,11 @@ GYIK = [
     ("Ingyenes a játék?",
      "Igen, a Rokonszavak teljesen ingyenes, és nem kell hozzá regisztrálni."),
     ("Hol tárolódik, hogy meddig jutottam?",
-     "Kizárólag a saját böngésződben. Nincs felhasználói fiók, és a haladásodat nem mentjük el nálunk. "
-     "Ha elfogadod a sütiket, névtelen statisztikát kapunk arról, hogyan alakulnak a játékok "
-     "(például hány tévedéssel fejtik meg a feladványt). "
-     "Ha törlöd a böngésződ tárolt adatait, a statisztikád is eltűnik."),
+     "A böngésződben, és egy véletlen azonosító alatt nálunk is — hogy a statisztikád akkor se vesszen el, "
+     "ha kiürül a böngésződ tárhelye, és hogy a kör végén lásd, hogyan állsz a többi aznapi játékoshoz képest. "
+     "Nincs felhasználói fiók, és soha nem tudjuk meg, ki vagy: a nevedet és az e-mail-címedet nem kérjük el. "
+     "A mentést bármikor kikapcsolhatod, és a rólad tárolt adatokat egy kattintással töröltetheted a "
+     "statisztika ablakban. A részletek az Adatvédelem és sütik oldalon olvashatók."),
     ("Mi történik, ha négyszer tévedek?",
      "A feladvány véget ér, és megjelenik a helyes megoldás mind a négy csoporttal. "
      "Másnap új feladvánnyal próbálkozhatsz."),
@@ -287,7 +292,7 @@ def footer(depth):
 
 <div class="suti-sav" id="suti-sav" role="dialog" aria-modal="true" aria-label="Süti beállítások" hidden>
   <div class="suti-belso">
-    <p class="suti-szoveg">Sütiket és hasonló technológiákat használunk. A játék működéséhez szükséges tárolás mindig aktív, a névtelen látogatottsági mérés (Google Analytics) viszont csak a hozzájárulásoddal indul el. <a href="{base}adatvedelem/">Részletek</a></p>
+    <p class="suti-szoveg">Sütiket és hasonló technológiákat használunk. A játék működéséhez szükséges tárolás mindig aktív — ide tartozik a játékállásod és az eredményeid megőrzése, a szerverünkön is, hogy a statisztikád ne vesszen el. A névtelen látogatottsági mérés (Google Analytics) viszont csak a hozzájárulásoddal indul el. <a href="{base}adatvedelem/">Részletek</a></p>
     <div class="suti-gombok">
       <button class="btn" id="suti-elutasit" type="button">Csak a szükségesek</button>
       <button class="btn btn-primary" id="suti-elfogad" type="button">Elfogadom</button>
@@ -301,6 +306,7 @@ def scripts(depth, cfg=None):
     base = "../" * depth if depth else ""
     cfg_line = f'<script>window.RSZ = {json.dumps(cfg, ensure_ascii=False)};</script>\n' if cfg else ""
     return f"""{cfg_line}<script src="{asset('feladvanyok.js', base)}"></script>
+<script src="{asset('statisztika.js', base)}"></script>
 <script src="{asset('jatek.js', base)}"></script>
 <script src="{asset('tema.js', base)}"></script>
 </body>
@@ -438,13 +444,26 @@ def build_privacy():
     body = """<main>
   <article class="szoveg">
     <h1>Adatvédelem és sütik</h1>
-    <p class="lead">Röviden: a Rokonszavak nem kér regisztrációt, és a játékeredményeid a saját böngésződben maradnak. Nevet és e-mail-címet csak akkor kapunk, ha a <a href="../rolunk/">Rólunk</a> oldalon lévő űrlapon írsz nekünk.</p>
+    <p class="lead">Röviden: a Rokonszavak nem kér regisztrációt, és soha nem tudjuk meg, ki vagy. Az eredményeidet a böngésződ őrzi, és egy véletlen azonosító alatt a szerverünkön is eltároljuk, hogy a statisztikád ne vesszen el, és hogy láthasd, hogyan állsz a többi játékoshoz képest. Ezt bármikor kikapcsolhatod, és a rólad tárolt adatokat egy kattintással töröltetheted. Nevet és e-mail-címet csak akkor kapunk, ha a <a href="../rolunk/">Rólunk</a> oldalon lévő űrlapon írsz nekünk.</p>
 
     <h2>Mit tárol a böngésződ?</h2>
-    <p>A játék a böngésződ helyi tárhelyén (localStorage) őrzi a haladásodat, a statisztikádat, a világos vagy sötét mód beállítását, valamint a süti sávon adott válaszodat. Ezek az adatok nem kerülnek fel semmilyen szerverre, és bármikor törölhetők a böngésző adatainak törlésével.</p>
+    <p>A játék a böngésződ helyi tárhelyén (localStorage) őrzi a haladásodat, a statisztikádat, a világos vagy sötét mód beállítását, a süti sávon adott válaszodat, valamint egy véletlenül generált játékos-azonosítót. Ez az azonosító egy véletlen karaktersor: nem tartalmaz rólad semmilyen információt, és nem köthető a személyedhez. Ezek az adatok a böngésző adatainak törlésével bármikor eltűnnek.</p>
+    <p>Ami a képernyőn megjelenik, azt mindig innen olvassuk ki. A szerveren tárolt másolat biztonsági példány, nem az vezeti a statisztikádat.</p>
+
+    <h2>Mit tárolunk a szerverünkön?</h2>
+    <p>Minden befejezett körről egyetlen sort: melyik feladvány volt, megfejtetted-e, hány tévedéssel, mennyi ideig tartott, és mikor történt — a fenti véletlen azonosító mellé. Ennyi. Nincs benne név, e-mail-cím, IP-cím vagy bármi, amiből kiderülne, ki vagy, nem kapcsoljuk össze más adattal, nem adjuk tovább senkinek, és nem használjuk reklámra.</p>
+    <p>Két dolog miatt van rá szükség. Az egyik, hogy a statisztikád akkor is megmaradjon, ha kiürül a böngésződ tárhelye vagy másik eszközre váltasz. A másik, hogy a kör végén meg tudjuk mutatni, hogyan áll az eredményed a többi aznapi játékoshoz képest. Ehhez kizárólag összesített arányokat használunk: azt sosem mutatjuk meg, ki mit játszott, és azt sem, hányan játszottak.</p>
+    <p>Ha korábban is játszottál, a böngésződben lévő eddigi eredményeid egyszer, a következő látogatásodkor felkerülnek a szerverre, hogy a statisztikád ne szakadjon meg. Ez játékosonként egyetlen alkalommal fut le, és a böngésződben semmit nem módosít. Az archív feladványok eredményei nem kerülnek fel, ahogy a statisztikádba sem számítanak bele.</p>
+
+    <h2>Miért nem kérünk ehhez hozzájárulást?</h2>
+    <p>Mert ez a játék működésének a része, ugyanúgy, mint a haladásod mentése a böngésződben: nélküle nem tudnánk megőrizni a statisztikádat, és nem tudnánk megmutatni az összehasonlítást. Nem látogatottsági mérés, nem reklám, és nem kerül harmadik félhez. A mérés más kategória: az továbbra is csak a hozzájárulásoddal indul el, lásd a következő szakaszt.</p>
+    <p>Ha mégsem szeretnéd, a statisztika ablakban kikapcsolhatod az <strong>Eredmények mentése a szerverre</strong> lehetőséget. Onnantól egyetlen eredményed sem kerül fel. Az összehasonlítást ettől is látni fogod: ahhoz csak az összesített arányokat kérjük le, amiből rólad nem tárolunk semmit.</p>
+
+    <h2>Meddig tároljuk, és hogyan töröltethető?</h2>
+    <p>Ameddig az oldal működik: a napi megoszlások a játék saját statisztikájának a részét képezik. A rólad tárolt adatokat viszont bármikor eltüntetheted. A statisztika ablakban az <strong>Adataim törlése</strong> gombbal azonnal és véglegesen törlődik minden sor, ami a te azonosítódhoz tartozik, és kikerülsz a megoszlásokból is. Ilyenkor a böngésződ új azonosítót kap, a mentés pedig kikapcsol, hogy a törölt előzmény ne kerüljön vissza. A böngésződben lévő statisztikádhoz nem nyúlunk. Ha ez bármiért nem működne, írj a <a href="../rolunk/">Rólunk</a> oldalon, és megteszem.</p>
 
     <h2>Látogatottsági mérés</h2>
-    <p>A Google Analytics 4 segítségével névtelen statisztikát készítünk arról, hányan és milyen eszközről játszanak, és hogyan alakulnak a játékok: például elkezdtek-e egy feladványt, hány tévedéssel fejtették meg, vagy megosztották-e az eredményt. Ebből látjuk, melyik feladvány sikerült túl könnyűre vagy túl nehézre. Ez a mérés csak akkor indul el, ha a süti sávon az Elfogadom gombot választod. Ha a Csak a szükségesek lehetőséget választod, nem töltjük be a mérőkódot, és a játékról sem küldünk semmit.</p>
+    <p>A Google Analytics 4 segítségével névtelen statisztikát készítünk arról, hányan és milyen eszközről játszanak, és hogyan alakulnak a játékok: például elkezdtek-e egy feladványt, hány tévedéssel fejtették meg, vagy megosztották-e az eredményt. Ebből látjuk, melyik feladvány sikerült túl könnyűre vagy túl nehézre. Ez a mérés csak akkor indul el, ha a süti sávon az Elfogadom gombot választod. Ha a Csak a szükségesek lehetőséget választod, nem töltjük be a mérőkódot, és a játékról sem küldünk eseményt a Google-nak. A saját szerverünkön tárolt eredményekre ez a választás nincs hatással — azokról a fenti két szakasz szól, és ott találod a kikapcsolás módját is.</p>
     <p>A választásodat bármikor módosíthatod a lap alján lévő Süti beállítások linkre kattintva.</p>
 
     <h2>Kapcsolatfelvételi űrlap</h2>
@@ -459,7 +478,7 @@ def build_privacy():
 </main>
 """
     html = (head("Adatvédelem és sütik – Rokonszavak",
-                 "Milyen adatokat tárol a Rokonszavak? Regisztráció nincs, az eredmények a böngésződben maradnak.",
+                 "Milyen adatokat tárol a Rokonszavak? Regisztráció nincs, és soha nem tudjuk meg, ki vagy.",
                  "/adatvedelem/", 1)
             + header("", 1) + body + "\n" + footer(1) + "\n" + scripts(1))
     write("adatvedelem/index.html", html)

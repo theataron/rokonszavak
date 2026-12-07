@@ -388,6 +388,7 @@
         if (!onFallback) s.streak = 0;
       }
     }
+    maiKer();
     setTimeout(function () { openDialog(true); }, 1100);
   }
 
@@ -406,31 +407,189 @@
   }
 
   /* ---------- eredmény / statisztika ---------- */
-  function openDialog(asResult) {
-    var s = store.stats, over = state.status !== "playing", showResult = asResult && over;
-    $("modal-title").textContent = showResult ? (state.status === "won" ? "Megfejtetted!" : "Most nem jött össze") : "Statisztika";
-    $("modal-sub").textContent = showResult
-      ? (state.status === "won" ? (state.mistakes === 0 ? "Hiba nélkül, szép munka." : state.mistakes + " tévedéssel.") : "Nézd meg fent a megoldást.")
-      : (s.played ? "Így állsz eddig." : "Még nincs lejátszott feladványod. Fejtsd meg az elsőt, és itt látod majd az eredményeidet.");
+  /* Ugyanaz az ablak, két nézet:
+       openDialog(true)  – aznapi: hol állsz a mai mezőnyben (az „Eredmény
+                           megtekintése" gombra, a kör végén)
+       openDialog(false) – all time: az összesített teljesítményed (a fejléc
+                           oszlopdiagram-ikonjára)
+     Az aznapi nézet szerveradatot kér. Ha az nem érkezik meg, az ablak
+     ugyanúgy megnyílik, csak az összevetés helyén egy halk sor áll. */
+  var ZOLD_HATAR = 50;
+  var maiAllas = null, maiKeres = null, maiKesz = false;
+  var atlagAllas = null, atlagKeres = null, nezet = false;
+
+  function sav(cimke, ertek, max, sajat, jel) {
+    var w = Math.max(8, (ertek / Math.max(1, max)) * 100);
+    return '<div class="dist-row"><span>' + cimke + '</span><div class="bar' + (sajat ? " current" : "") +
+      '"><span style="width:' + w + '%">' + ertek + (jel || "") + "</span></div></div>";
+  }
+  function halkBlokk(fo, alatt) {
+    return '<div class="osszevetes halk"><p class="osszevetes-fo">' + fo + "</p>" +
+      (alatt ? '<p class="osszevetes-alatt">' + alatt + "</p>" : "") + "</div>";
+  }
+  /* A szerver csak arányt ad vissza, darabszámot soha. */
+  function osszevetesHtml() {
+    if (!maiKesz) return halkBlokk("Egy pillanat, nézzük a mai mezőnyt.", "");
+    if (maiAllas === null) {
+      return halkBlokk("Az összevetés most nem érhető el.",
+        "A hálózat vagy a szerver nem válaszolt. Az eredményed ettől megvan, és megmaradt — nézd meg később újra.");
+    }
+    if (!maiAllas.eleg) {
+      return halkBlokk("Ma még kevesen játszottak.",
+        "Amíg nincs elég eredmény, nem mutatunk összehasonlítást, mert félrevezető lenne. " +
+        "Nézz vissza később, és itt lesz.");
+    }
+    if (state.status !== "won") {
+      return '<div class="osszevetes"><p class="osszevetes-fo">A mai feladvány fogós: a játszók <strong>' +
+        maiAllas.bukas_szazalek + "%</strong>-ának nem sikerült.</p></div>";
+    }
+    var p = maiAllas.szazalek;
+    return '<div class="osszevetes' + (p >= ZOLD_HATAR ? " jo" : "") +
+      '"><p class="osszevetes-fo">Jobb vagy, mint a ma játszók <strong>' + p + "%</strong>-a.</p>" +
+      '<p class="osszevetes-alatt">Ők több hibával oldották meg, vagy nem tudták megfejteni. ' +
+      "Az arány a nap során még változhat.</p></div>";
+  }
+  function maiMegoszlasHtml() {
+    var m = maiAllas.megoszlas, h = state.status === "won" ? state.mistakes : -1;
+    var max = Math.max(m.h0, m.h1, m.h2, m.h3, m.bukas);
+    return sav("Hiba nélkül", m.h0, max, h === 0, "%") + sav("1 tévedéssel", m.h1, max, h === 1, "%") +
+      sav("2 tévedéssel", m.h2, max, h === 2, "%") + sav("3 tévedéssel", m.h3, max, h === 3, "%") +
+      sav("Nem sikerült", m.bukas, max, h === -1, "%");
+  }
+
+  function maiKer() {
+    if (maiKeres || !window.RSZStat || !countsForStats || isPreview || state.status === "playing") return;
+    maiKeres = window.RSZStat.bekuldes(String(puzzle.id), state.mistakes, state.status === "won",
+      state.startedAt ? Math.round((Date.now() - state.startedAt) / 1000) : null)
+      .then(function (v) { maiAllas = v; maiKesz = true; frissit(true); return v; })
+      .catch(function () { maiKesz = true; frissit(true); });
+  }
+  function atlagKer() {
+    if (atlagKeres || !window.RSZStat) return;
+    atlagKeres = window.RSZStat.atlag()
+      .then(function (v) { atlagAllas = v; frissit(false); return v; })
+      .catch(function () {});
+  }
+  function frissit(melyik) { if (nezet === melyik && $("dialog").open) rajzol(); }
+
+  /* ---------- beállítások (mentés kikapcsolása, törlés) ---------- */
+  var torlesKerdes = false;
+  function beallitasHtml() {
+    if (!window.RSZStat) return "";
+    return '<div class="beallitas-sor"><label><input type="checkbox" id="mentes-kapcsolo"' +
+      (window.RSZStat.mentes() ? " checked" : "") + "> Eredmények mentése a szerverre</label>" +
+      '<button type="button" id="adat-torles">' +
+      (torlesKerdes ? "Biztos? Igen, törlöm" : "Adataim törlése") + "</button></div>" +
+      '<p class="beallitas-uzenet" id="beallitas-uzenet" hidden></p>';
+  }
+  function beallitasKotes() {
+    var k = $("mentes-kapcsolo"), t = $("adat-torles");
+    if (k) k.addEventListener("change", function () {
+      window.RSZStat.mentesAllit(this.checked);
+      uzenet(this.checked
+        ? "Mostantól mentjük az eredményeidet."
+        : "Mostantól nem mentünk semmit. Az összevetést továbbra is látod.");
+    });
+    if (t) t.addEventListener("click", function () {
+      if (!torlesKerdes) { torlesKerdes = true; rajzol(); return; }
+      torlesKerdes = false;
+      this.disabled = true;
+      window.RSZStat.torles().then(function (v) {
+        rajzol();
+        uzenet(v
+          ? "Törölve. A szerveren nem maradt rólad semmi, és a mentést kikapcsoltuk. A böngésződben lévő statisztikád megmaradt."
+          : "A törlés most nem sikerült, próbáld újra később.");
+      });
+    });
+  }
+  function uzenet(szoveg) {
+    var e = $("beallitas-uzenet");
+    if (e) { e.textContent = szoveg; e.hidden = false; }
+  }
+
+  /* ---------- a két nézet ---------- */
+  function rajzolAznapi() {
+    var won = state.status === "won";
+    $("modal-title").textContent = won ? "Megfejtetted!" : "Most nem jött össze";
+    $("modal-sub").textContent = won
+      ? (state.mistakes === 0 ? "Hiba nélkül, szép munka." : state.mistakes + " tévedéssel.")
+      : "Nézd meg fent a megoldást.";
+    $("modal-szakasz").hidden = false;
+    $("modal-osszevetes").innerHTML = osszevetesHtml();
+    var s = store.stats;
+    $("modal-stats").className = "stats ketto";
+    $("modal-stats").innerHTML =
+      '<div><div class="stat-num">' + s.streak + '</div><div class="stat-label">Sorozat</div></div>' +
+      '<div><div class="stat-num">' + s.best + '</div><div class="stat-label">Legjobb sorozat</div></div>';
+    $("modal-globalis").hidden = true;
+    var van = maiAllas && maiAllas.eleg;
+    $("modal-dist-title").className = "megoszlas-cimke";
+    $("modal-dist-title").textContent = "A mai eredmények megoszlása";
+    $("modal-dist-title").hidden = !van;
+    $("modal-dist").innerHTML = van ? maiMegoszlasHtml() : "";
+    $("modal-beallitas").innerHTML = "";
+    $("modal-note").textContent = nextText();
+    $("btn-share").hidden = false;
+    if ($("modal-cta")) $("modal-cta").hidden = false;
+  }
+
+  function rajzolAllTime() {
+    var s = store.stats, over = state.status !== "playing";
+    $("modal-title").textContent = "Statisztika";
+    $("modal-sub").textContent = s.played
+      ? "Így állsz eddig."
+      : "Még nincs lejátszott feladványod. Fejtsd meg az elsőt, és itt látod majd az eredményeidet.";
+    $("modal-szakasz").hidden = true;
+    $("modal-osszevetes").innerHTML = "";
     var rate = s.played ? Math.round((s.wins / s.played) * 100) : 0;
     var cells = [[s.played, "Lejátszva"], [rate + "%", "Nyerési arány"], [s.streak, "Sorozat"], [s.best, "Legjobb sorozat"]];
-    $("modal-stats").innerHTML = cells.map(function (c) { return '<div><div class="stat-num">' + c[0] + '</div><div class="stat-label">' + c[1] + "</div></div>"; }).join("");
-    var rows = [["Hiba nélkül", s.dist[0], 0], ["1 tévedéssel", s.dist[1], 1], ["2 tévedéssel", s.dist[2], 2], ["3 tévedéssel", s.dist[3], 3], ["Nem sikerült", s.lost, -1]];
+    $("modal-stats").className = "stats";
+    $("modal-stats").innerHTML = cells.map(function (c) {
+      return '<div><div class="stat-num">' + c[0] + '</div><div class="stat-label">' + c[1] + "</div></div>";
+    }).join("");
+    /* Az átlagsor csak akkor jelenik meg, ha a játékosnak már van öt lejátszott
+       köre, és a szerveren is van elég minősülő játékos. */
+    var mutat = s.played >= 5 && atlagAllas && atlagAllas.eleg;
+    $("modal-globalis").hidden = !mutat;
+    if (mutat) {
+      $("modal-globalis").innerHTML = "A nyerési arányod <b>" + rate +
+        "%</b> — a rendszeres játékosok átlaga <b>" + atlagAllas.atlag + "%</b>.";
+    }
+    var rows = [["Hiba nélkül", s.dist[0], 0], ["1 tévedéssel", s.dist[1], 1], ["2 tévedéssel", s.dist[2], 2],
+                ["3 tévedéssel", s.dist[3], 3], ["Nem sikerült", s.lost, -1]];
     var max = Math.max.apply(null, [1].concat(rows.map(function (r) { return r[1]; })));
+    $("modal-dist-title").className = "dist-title";
+    $("modal-dist-title").textContent = "Megfejtések tévedések szerint";
+    $("modal-dist-title").hidden = false;
     $("modal-dist").innerHTML = rows.map(function (r) {
-      var cur = countsForStats && !isPreview && ((r[2] === -1 && state.status === "lost") || (state.status === "won" && state.mistakes === r[2]));
-      return '<div class="dist-row"><span>' + r[0] + '</span><div class="bar' + (cur ? " current" : "") + '"><span style="width:' + Math.max(8, (r[1] / max) * 100) + '%">' + r[1] + "</span></div></div>";
+      var cur = countsForStats && !isPreview && over &&
+        ((r[2] === -1 && state.status === "lost") || (state.status === "won" && state.mistakes === r[2]));
+      return sav(r[0], r[1], max, cur, "");
     }).join("");
     var note = "";
     if (archive) note = "Az archív játék nem számít bele a statisztikába. ";
     else if (testMode) note = "Ez teszt kör volt, az eredménye nem került a statisztikába. ";
     $("modal-note").textContent = note + nextText();
+    $("modal-beallitas").innerHTML = beallitasHtml();
+    beallitasKotes();
     $("btn-share").hidden = !over;
     if ($("modal-cta")) $("modal-cta").hidden = !over;
+  }
+
+  function rajzol() {
+    if (nezet && countsForStats && !isPreview && state.status !== "playing") rajzolAznapi();
+    else rajzolAllTime();
+  }
+
+  function openDialog(asResult) {
+    nezet = !!asResult;
+    if (nezet) maiKer(); else atlagKer();
+    rajzol();
     $("modal-toast").textContent = "";
     var dlg = $("dialog");
     if (!dlg.open) dlg.showModal();
   }
+
   /* Megosztható szöveg. A dátum a feladványé (start), nem a mai nap, így mindenki ugyanazt osztja meg.
      A link legyen a legutolsó, különben egyes üzenetküldők nem mutatnak előnézetet.
      Az utm_ paraméterekből látszik a GA4-ben, hogy a látogató megosztott linkről jött. */
@@ -507,6 +666,23 @@
   $("btn-submit").addEventListener("click", submit);
   $("btn-deselect").addEventListener("click", function () { releaseToast(); selected = []; render(-1); });
   $("btn-shuffle").addEventListener("click", function () { releaseToast(); state.order = shuffle(state.order); save(); render(-1); });
+  /* A böngészőben már meglévő előzmény egyszeri felküldése, hogy a statisztika
+     ne szakadjon meg. Csak a főoldalon fut, csak a statisztikába számító
+     köröket küldi (az archívot nem), és semmit nem ír a rokonszavak-v1-be. */
+  if (window.RSZStat && countsForStats && !isPreview) {
+    var sorok = [];
+    Object.keys(store.progress).forEach(function (id) {
+      var st = store.progress[id];
+      if (!st || st.status === "playing") return;
+      /* A most futó feladványt kihagyjuk: azt az élő beküldés viszi fel, és
+         csak úgy számít bele a mai mezőnybe. Behúzott sorként nem számítana. */
+      if (String(id) === String(puzzle.id)) return;
+      var nyert = st.status === "won";
+      sorok.push({ feladvany_id: String(id), hibak: nyert ? st.mistakes : 4, megoldva: nyert });
+    });
+    if (sorok.length) window.RSZStat.behuzas(sorok);
+  }
+
   $("btn-result").addEventListener("click", function () { openDialog(true); });
   if ($("btn-stats")) $("btn-stats").addEventListener("click", function () { openDialog(false); });
   $("btn-share").addEventListener("click", share);

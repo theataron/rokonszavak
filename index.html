@@ -38,7 +38,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css?v=eac9fd6fd1">
+<link rel="stylesheet" href="assets/styles.css?v=c07b0e4c80">
 <script src="assets/suti.js?v=97cf48eff2"></script>
 <script type="application/ld+json">
 {
@@ -58,7 +58,7 @@
       "name": "Hol tárolódik, hogy meddig jutottam?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Kizárólag a saját böngésződben. Nincs felhasználói fiók, és a haladásodat nem mentjük el nálunk. Ha elfogadod a sütiket, névtelen statisztikát kapunk arról, hogyan alakulnak a játékok (például hány tévedéssel fejtik meg a feladványt). Ha törlöd a böngésződ tárolt adatait, a statisztikád is eltűnik."
+        "text": "A böngésződben, és egy véletlen azonosító alatt nálunk is — hogy a statisztikád akkor se vesszen el, ha kiürül a böngésződ tárhelye, és hogy a kör végén lásd, hogyan állsz a többi aznapi játékoshoz képest. Nincs felhasználói fiók, és soha nem tudjuk meg, ki vagy: a nevedet és az e-mail-címedet nem kérjük el. A mentést bármikor kikapcsolhatod, és a rólad tárolt adatokat egy kattintással töröltetheted a statisztika ablakban. A részletek az Adatvédelem és sütik oldalon olvashatók."
       }
     },
     {
@@ -187,7 +187,7 @@
   <p>Igen, a Rokonszavak teljesen ingyenes, és nem kell hozzá regisztrálni.</p>
 
   <h3>Hol tárolódik, hogy meddig jutottam?</h3>
-  <p>Kizárólag a saját böngésződben. Nincs felhasználói fiók, és a haladásodat nem mentjük el nálunk. Ha elfogadod a sütiket, névtelen statisztikát kapunk arról, hogyan alakulnak a játékok (például hány tévedéssel fejtik meg a feladványt). Ha törlöd a böngésződ tárolt adatait, a statisztikád is eltűnik.</p>
+  <p>A böngésződben, és egy véletlen azonosító alatt nálunk is — hogy a statisztikád akkor se vesszen el, ha kiürül a böngésződ tárhelye, és hogy a kör végén lásd, hogyan állsz a többi aznapi játékoshoz képest. Nincs felhasználói fiók, és soha nem tudjuk meg, ki vagy: a nevedet és az e-mail-címedet nem kérjük el. A mentést bármikor kikapcsolhatod, és a rólad tárolt adatokat egy kattintással töröltetheted a statisztika ablakban. A részletek az Adatvédelem és sütik oldalon olvashatók.</p>
 
   <h3>Mi történik, ha négyszer tévedek?</h3>
   <p>A feladvány véget ér, és megjelenik a helyes megoldás mind a négy csoporttal. Másnap új feladvánnyal próbálkozhatsz.</p>
@@ -208,10 +208,14 @@
   <div class="modal-body">
     <h2 class="modal-title" id="modal-title"></h2>
     <p class="modal-sub" id="modal-sub"></p>
+    <p class="szakasz-cim" id="modal-szakasz" hidden>Statisztika</p>
+    <div id="modal-osszevetes"></div>
     <div class="stats" id="modal-stats"></div>
-    <p class="dist-title">Megfejtések tévedések szerint</p>
+    <p class="globalis" id="modal-globalis" hidden></p>
+    <p class="dist-title" id="modal-dist-title">Megfejtések tévedések szerint</p>
     <div id="modal-dist"></div>
     <p class="modal-note" id="modal-note"></p>
+    <div id="modal-beallitas"></div>
     <p class="modal-cta" id="modal-cta" hidden>Hívd ki a barátaidat!</p>
     <div class="modal-actions">
       <button class="btn btn-primary" id="btn-share" type="button">Eredmény megosztása</button>
@@ -235,7 +239,7 @@
 
 <div class="suti-sav" id="suti-sav" role="dialog" aria-modal="true" aria-label="Süti beállítások" hidden>
   <div class="suti-belso">
-    <p class="suti-szoveg">Sütiket és hasonló technológiákat használunk. A játék működéséhez szükséges tárolás mindig aktív, a névtelen látogatottsági mérés (Google Analytics) viszont csak a hozzájárulásoddal indul el. <a href="/adatvedelem/">Részletek</a></p>
+    <p class="suti-szoveg">Sütiket és hasonló technológiákat használunk. A játék működéséhez szükséges tárolás mindig aktív — ide tartozik a játékállásod és az eredményeid megőrzése, a szerverünkön is, hogy a statisztikád ne vesszen el. A névtelen látogatottsági mérés (Google Analytics) viszont csak a hozzájárulásoddal indul el. <a href="/adatvedelem/">Részletek</a></p>
     <div class="suti-gombok">
       <button class="btn" id="suti-elutasit" type="button">Csak a szükségesek</button>
       <button class="btn btn-primary" id="suti-elfogad" type="button">Elfogadom</button>
@@ -245,7 +249,8 @@
 
 <script>window.RSZ = {"mode": "aktualis"};</script>
 <script src="assets/feladvanyok.js?v=810472930b"></script>
-<script src="assets/jatek.js?v=d7a8d1445f"></script>
+<script src="assets/statisztika.js?v=76684f1794"></script>
+<script src="assets/jatek.js?v=7aa74b2eb7"></script>
 <script src="assets/tema.js?v=d59e07ff74"></script>
 </body>
 </html>

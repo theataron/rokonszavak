@@ -24,6 +24,8 @@
   --szint-vilagos-szoveg:#FFFFFF;
   --serif:"Alegreya", Georgia, "Times New Roman", serif;
   --sans:"Alegreya Sans", "Segoe UI", system-ui, sans-serif;
+  /* Jo hir hattere a napi osszevetesnel: a --szint-1 halvany valtozata */
+  --jo-hatter:#E9F9EE; --jo-szegely:#9FD9AE;
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
@@ -32,6 +34,7 @@
   --paper:#1D2330; --text-soft:#A9B1BE; --edge:#353F52; --tile-hover:#303A4C;
   --on-text:#151922; --text-hover:#FFFFFF;
   --backdrop:rgba(0,0,0,.65); --shadow:rgba(0,0,0,.4);
+  --jo-hatter:#1C2A22; --jo-szegely:#30503B;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -224,6 +227,30 @@ dialog::backdrop{background:var(--backdrop)}
 .modal-cta:not([hidden]) + .modal-actions{margin-top:10px}
 .modal-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .modal-toast{font-size:14px;margin:10px 0 0;min-height:20px}
+
+/* ===== OSSZEVETES A TOBBI JATEKOSSAL ===== */
+.szakasz-cim{font-size:16px;font-weight:700;margin:22px 0 10px}
+.osszevetes{background:var(--tile);border:1px solid var(--edge);border-radius:14px;padding:13px 15px;margin:0}
+.osszevetes-fo{font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.3;margin:0}
+.osszevetes-fo strong{font-weight:800;font-size:1.3em}
+.osszevetes-alatt{font-size:13px;line-height:1.35;color:var(--text-soft);margin:6px 0 0}
+/* 50% felett jo hir: halvanyzold hatter */
+.osszevetes.jo{background:var(--jo-hatter);border-color:var(--jo-szegely)}
+/* nincs mit mutatni (keves jatekos, vagy nem ertuk el a szervert) */
+.osszevetes.halk{background:transparent}
+.osszevetes.halk .osszevetes-fo{font-family:var(--sans);font-weight:700;font-size:16px}
+/* a sorozat ket cellaja az aznapi ablakban */
+.stats.ketto{grid-template-columns:repeat(2,1fr);margin:16px 0 18px}
+.megoszlas-cimke{font-size:13.5px;font-weight:400;color:var(--text-soft);margin:0 0 6px}
+/* a rendszeres jatekosok atlaga az all time ablakban */
+.globalis{font-size:14.5px;color:var(--text-soft);margin:-6px 0 18px;text-align:center}
+.globalis b{color:var(--text)}
+/* mentes kikapcsolasa es adattorles az all time ablak aljan */
+.beallitas-sor{border-top:1px solid var(--edge);margin:18px 0 0;padding-top:14px;font-size:14px;color:var(--text-soft);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.beallitas-sor label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.beallitas-sor input{width:17px;height:17px;accent-color:var(--text);margin:0}
+.beallitas-sor button{border:0;background:transparent;padding:0;font:inherit;font-weight:700;color:var(--text-soft);text-decoration:underline;cursor:pointer}
+.beallitas-uzenet{font-size:13.5px;color:var(--text-soft);margin:8px 0 0}
 
 /* ===== HOMEPAGE TEXT (below the game, quieter than the game) ===== */
 .ismerteto{max-width:560px;margin:72px auto 0;padding-top:28px;border-top:1px solid var(--edge);color:var(--text-soft);font-size:15px;line-height:1.55}

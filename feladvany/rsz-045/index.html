@@ -38,7 +38,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/styles.css?v=eac9fd6fd1">
+<link rel="stylesheet" href="../../assets/styles.css?v=c07b0e4c80">
 <script src="../../assets/suti.js?v=97cf48eff2"></script>
 </head>
 <body>
@@ -118,10 +118,14 @@
   <div class="modal-body">
     <h2 class="modal-title" id="modal-title"></h2>
     <p class="modal-sub" id="modal-sub"></p>
+    <p class="szakasz-cim" id="modal-szakasz" hidden>Statisztika</p>
+    <div id="modal-osszevetes"></div>
     <div class="stats" id="modal-stats"></div>
-    <p class="dist-title">Megfejtések tévedések szerint</p>
+    <p class="globalis" id="modal-globalis" hidden></p>
+    <p class="dist-title" id="modal-dist-title">Megfejtések tévedések szerint</p>
     <div id="modal-dist"></div>
     <p class="modal-note" id="modal-note"></p>
+    <div id="modal-beallitas"></div>
     <p class="modal-cta" id="modal-cta" hidden>Hívd ki a barátaidat!</p>
     <div class="modal-actions">
       <button class="btn btn-primary" id="btn-share" type="button">Eredmény megosztása</button>
@@ -157,7 +161,7 @@
 
 <div class="suti-sav" id="suti-sav" role="dialog" aria-modal="true" aria-label="Süti beállítások" hidden>
   <div class="suti-belso">
-    <p class="suti-szoveg">Sütiket és hasonló technológiákat használunk. A játék működéséhez szükséges tárolás mindig aktív, a névtelen látogatottsági mérés (Google Analytics) viszont csak a hozzájárulásoddal indul el. <a href="../../adatvedelem/">Részletek</a></p>
+    <p class="suti-szoveg">Sütiket és hasonló technológiákat használunk. A játék működéséhez szükséges tárolás mindig aktív — ide tartozik a játékállásod és az eredményeid megőrzése, a szerverünkön is, hogy a statisztikád ne vesszen el. A névtelen látogatottsági mérés (Google Analytics) viszont csak a hozzájárulásoddal indul el. <a href="../../adatvedelem/">Részletek</a></p>
     <div class="suti-gombok">
       <button class="btn" id="suti-elutasit" type="button">Csak a szükségesek</button>
       <button class="btn btn-primary" id="suti-elfogad" type="button">Elfogadom</button>
@@ -167,7 +171,8 @@
 
 <script>window.RSZ = {"mode": "archiv", "id": "rsz-045"};</script>
 <script src="../../assets/feladvanyok.js?v=810472930b"></script>
-<script src="../../assets/jatek.js?v=d7a8d1445f"></script>
+<script src="../../assets/statisztika.js?v=76684f1794"></script>
+<script src="../../assets/jatek.js?v=7aa74b2eb7"></script>
 <script src="../../assets/tema.js?v=d59e07ff74"></script>
 </body>
 </html>
