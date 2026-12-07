@@ -765,5 +765,15 @@ window.FELADVANYOK = [
       { "level": 3, "title": "Nemzeti zászlón látható", "words": ["Juharlevél", "Cédrus", "Félhold", "Kereszt"], "note": "Kanada, Libanon, Törökország, Svájc" },
       { "level": 4, "title": "Kosztolányi Dezső művei", "words": ["Pacsirta", "Édes Anna", "Számadás", "Mák"] }
     ]
+  },
+  {
+    "id": "rsz-077",
+    "start": "2026-12-08",
+    "groups": [
+      { "level": 1, "title": "Fejfedők", "words": ["Kucsma", "Turbán", "Barett", "Sombrero"] },
+      { "level": 2, "title": "Autóalkatrészek", "words": ["Gyertya", "Kuplung", "Szivató", "Kardán"] },
+      { "level": 3, "title": "Ütemesen ver vagy kattog", "words": ["Metronóm", "Falióra", "Szív", "Vonat"] },
+      { "level": 4, "title": "A méhkaptárban található", "words": ["Anya", "Here", "Dolgozó", "Lép"], "note": "Anya = méhkirálynő, here = hím méh, lép = viaszsejtek lapja" }
+    ]
   }
 ];
