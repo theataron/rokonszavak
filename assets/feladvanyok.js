@@ -775,5 +775,15 @@ window.FELADVANYOK = [
       { "level": 3, "title": "Ütemesen ver vagy kattog", "words": ["Metronóm", "Falióra", "Szív", "Vonat"] },
       { "level": 4, "title": "A méhkaptárban található", "words": ["Anya", "Here", "Dolgozó", "Lép"], "note": "Anya = méhkirálynő, here = hím méh, lép = viaszsejtek lapja" }
     ]
+  },
+  {
+    "id": "rsz-078",
+    "start": "2026-12-09",
+    "groups": [
+      { "level": 1, "title": "Bútorok", "words": ["Komód", "Sifonér", "Vitrin", "Rekamié"], "note": "A rekamié kárpitozott heverő" },
+      { "level": 2, "title": "Puhatestűek", "words": ["Polip", "Tintahal", "Osztriga", "Nautilusz"] },
+      { "level": 3, "title": "Grafikai technikák", "words": ["Rézkarc", "Fametszet", "Kőnyomat", "Akvatinta"], "note": "A kőnyomat más néven litográfia" },
+      { "level": 4, "title": "A HAZUGSÁG rokon értelmű szavai", "words": ["Kamu", "Blöff", "Kacsa", "Füllentés"], "note": "Kacsa = álhír" }
+    ]
   }
 ];
