@@ -785,5 +785,15 @@ window.FELADVANYOK = [
       { "level": 3, "title": "Grafikai technikák", "words": ["Rézkarc", "Fametszet", "Kőnyomat", "Akvatinta"], "note": "A kőnyomat más néven litográfia" },
       { "level": 4, "title": "A HAZUGSÁG rokon értelmű szavai", "words": ["Kamu", "Blöff", "Kacsa", "Füllentés"], "note": "Kacsa = álhír" }
     ]
+  },
+  {
+    "id": "rsz-079",
+    "start": "2026-12-10",
+    "groups": [
+      { "level": 1, "title": "Téli olimpiai sportágak", "words": ["Curling", "Biatlon", "Szkeleton", "Bob"] },
+      { "level": 2, "title": "Táblás játékok", "words": ["Dáma", "Malom", "Halma", "Ostábla"] },
+      { "level": 3, "title": "Természetes festékanyagok", "words": ["Indigó", "Henna", "Kurkuma", "Bíbor"], "note": "Az indigó kék, a kurkuma sárga, a bíbort tengeri csigából nyerték" },
+      { "level": 4, "title": "Mátyás királyhoz kötődik", "words": ["Holló", "Corvina", "Beatrix", "Fekete sereg"] }
+    ]
   }
 ];
