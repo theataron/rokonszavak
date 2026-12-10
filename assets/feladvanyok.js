@@ -795,5 +795,15 @@ window.FELADVANYOK = [
       { "level": 3, "title": "Természetes festékanyagok", "words": ["Indigó", "Henna", "Kurkuma", "Bíbor"], "note": "Az indigó kék, a kurkuma sárga, a bíbort tengeri csigából nyerték" },
       { "level": 4, "title": "Mátyás királyhoz kötődik", "words": ["Holló", "Corvina", "Beatrix", "Fekete sereg"] }
     ]
+  },
+  {
+    "id": "rsz-080",
+    "start": "2026-12-11",
+    "groups": [
+      { "level": 1, "title": "Gabonafélék", "words": ["Árpa", "Rozs", "Köles", "Tönköly"], "note": "A tönköly ősi búzafajta" },
+      { "level": 2, "title": "Röplabdaposztok", "words": ["Feladó", "Liberó", "Átlós", "Ütő"] },
+      { "level": 3, "title": "Fertőtlenítésre használják", "words": ["Klór", "Ezüst", "Ózon", "Alkohol"] },
+      { "level": 4, "title": "Az Egri csillagok szereplői", "words": ["Dobó", "Hegedűs", "Cecey", "Mekcsey"], "note": "Dobó István, Hegedűs hadnagy, Cecey Péter, Mekcsey István" }
+    ]
   }
 ];
