@@ -805,5 +805,15 @@ window.FELADVANYOK = [
       { "level": 3, "title": "Fertőtlenítésre használják", "words": ["Klór", "Ezüst", "Ózon", "Alkohol"] },
       { "level": 4, "title": "Az Egri csillagok szereplői", "words": ["Dobó", "Hegedűs", "Cecey", "Mekcsey"], "note": "Dobó István, Hegedűs hadnagy, Cecey Péter, Mekcsey István" }
     ]
+  },
+  {
+    "id": "rsz-081",
+    "start": "2026-12-12",
+    "groups": [
+      { "level": 1, "title": "Tengeri emlősök", "words": ["Bálna", "Fóka", "Rozmár", "Lamantin"] },
+      { "level": 2, "title": "Magyar tévésorozatok", "words": ["Szomszédok", "Aranyélet", "Mintaapák", "Jóban Rosszban"] },
+      { "level": 3, "title": "Szinte tisztán szénből áll", "words": ["Gyémánt", "Grafit", "Korom", "Antracit"] },
+      { "level": 4, "title": "Gyorsabb a hangnál", "words": ["Ostor", "Concorde", "Meteor", "Űrsikló"], "note": "Az ostor hegye csattanáskor átlépi a hangsebességet" }
+    ]
   }
 ];
