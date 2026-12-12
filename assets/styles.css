@@ -327,4 +327,30 @@ dialog::backdrop{background:var(--backdrop)}
   100%{opacity:0;transform:translateY(-6px) scale(.85)}
 }
 
+/* ===== ADVENTI KOSZORÚ (rsz-089, dec. 20.) ===== */
+.advent{position:relative;max-width:320px;height:84px;margin:0 auto 8px}
+.adv-sor{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:space-evenly;align-items:flex-end;z-index:1}
+.adv-ag{position:absolute;left:0;bottom:0;width:100%;height:34px;z-index:2}
+.adv-gyertya{position:relative;width:15px;height:42px;border-radius:3px 3px 2px 2px;background:linear-gradient(90deg,#3C3270,#6A5AAE 45%,#3C3270)}
+.adv-gyertya[data-i="2"]{background:linear-gradient(90deg,#B85A8A,#E89DC2 45%,#B85A8A)}
+.adv-gyertya::before{content:"";position:absolute;left:50%;top:-6px;width:2px;height:7px;margin-left:-1px;border-radius:1px;background:#3A2C22}
+.adv-lang{position:absolute;left:50%;bottom:100%;width:12px;height:22px;margin:0 0 4px -6px;border-radius:50% 50% 45% 45%/62% 62% 38% 38%;
+  background:radial-gradient(ellipse at 50% 72%,#FFFFFF 0 16%,#FFE27A 34%,#FFB12E 62%,rgba(255,120,30,.85) 80%,rgba(255,90,20,0) 100%);
+  transform-origin:50% 92%;opacity:0;transform:scale(.2);transition:opacity .35s ease,transform .35s ease}
+.adv-feny{position:absolute;left:50%;bottom:100%;width:46px;height:46px;margin:0 0 -8px -23px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,210,110,.55),rgba(255,180,60,0) 68%);opacity:0;transition:opacity .6s ease;pointer-events:none}
+.adv-gyertya.eg .adv-lang{opacity:1;transform:scale(1);animation:adv-lobog 1.7s ease-in-out infinite alternate}
+.adv-gyertya.eg .adv-feny{opacity:1;animation:adv-pislog 2.3s ease-in-out infinite alternate}
+.adv-gyertya[data-i="1"] .adv-lang{animation-delay:-.6s}
+.adv-gyertya[data-i="2"] .adv-lang{animation-delay:-1.1s}
+.adv-gyertya[data-i="3"] .adv-lang{animation-delay:-.3s}
+.adv-gyertya.most .adv-lang{animation:adv-gyujt .9s cubic-bezier(.3,1.4,.5,1) both,adv-lobog 1.7s ease-in-out .9s infinite alternate}
+@keyframes adv-lobog{
+  0%{transform:scale(1,1) rotate(-2deg)}
+  35%{transform:scale(1.05,.94) rotate(1.5deg)}
+  70%{transform:scale(.95,1.07) rotate(-1deg)}
+  100%{transform:scale(1.02,.97) rotate(2deg)}
+}
+@keyframes adv-pislog{from{opacity:.75}to{opacity:1}}
+@keyframes adv-gyujt{0%{opacity:0;transform:scale(.1)}55%{opacity:1;transform:scale(1.35,1.2)}100%{opacity:1;transform:scale(1)}}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

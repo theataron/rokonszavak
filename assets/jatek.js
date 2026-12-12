@@ -248,6 +248,39 @@
       setTimeout(function () { if (reteg.parentNode) reteg.parentNode.removeChild(reteg); }, 4200);
     });
   }
+  /* Adventi koszorú (rsz-089, dec. 20., advent 4. vasárnapja): minden megfejtett csoportnál meggyullad
+     egy gyertya, és ég, amíg a játékos az oldalon van. A gyertyákon nincs felirat, hogy ne árulja el
+     a feladvány adventi csoportját. A rész csak ennél a feladványnál jelenik meg. */
+  var ADVENT_ID = "rsz-089";
+  var ADVENT_AG = '<svg class="adv-ag" viewBox="0 0 300 34" preserveAspectRatio="none" aria-hidden="true">' +
+    '<path d="M8 22C40 8 90 30 150 18s110 8 142 0" fill="none" stroke="#2F6B3A" stroke-width="12" stroke-linecap="round"/>' +
+    '<path d="M14 20c18-6 30-2 44 2M70 26c14-8 30-8 44-4M124 20c16-6 30-4 46 0M186 24c14-6 30-8 46-4M240 18c16-4 30-2 44 2" fill="none" stroke="#4E9A5C" stroke-width="4" stroke-linecap="round"/>' +
+    '<circle cx="46" cy="24" r="3.6" fill="#D7263D"/><circle cx="104" cy="16" r="3.2" fill="#D7263D"/><circle cx="196" cy="25" r="3.6" fill="#D7263D"/><circle cx="256" cy="15" r="3.2" fill="#D7263D"/>' +
+    '</svg>';
+  function adventKoszoru(newlySolved) {
+    if (!puzzle || String(puzzle.id) !== ADVENT_ID || !$("families")) return;
+    var box = $("advent");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "advent"; box.className = "advent"; box.setAttribute("role", "img");
+      var gy = [0, 1, 2, 3].map(function (i) {
+        return '<span class="adv-gyertya" data-i="' + i + '"><i class="adv-feny"></i><i class="adv-lang"></i></span>';
+      }).join("");
+      box.innerHTML = '<div class="adv-sor">' + gy + "</div>" + ADVENT_AG;
+      $("families").parentNode.insertBefore(box, $("families"));
+    }
+    var n = state.solved.length;
+    box.setAttribute("aria-label", "Adventi koszorú: " + n + " gyertya ég a négyből");
+    Array.prototype.forEach.call(box.querySelectorAll(".adv-gyertya"), function (g, i) {
+      var eg = i < n;
+      g.classList.toggle("eg", eg);
+      /* Az épp most megfejtett csoport gyertyája gyulladási animációval kap lángot */
+      if (eg && i === n - 1 && newlySolved > -1 && !g.classList.contains("most")) {
+        g.classList.add("most");
+        setTimeout(function () { g.classList.remove("most"); }, 1200);
+      }
+    });
+  }
   function familyCard(group, animate) {
     var card = document.createElement("section");
     card.className = "family" + (animate ? " animate" : "");
@@ -272,6 +305,7 @@
     if (state.status === "lost") {
       puzzle.groups.forEach(function (g, i) { if (state.solved.indexOf(i) === -1) fam.appendChild(familyCard(g, true)); });
     }
+    adventKoszoru(newlySolved);
     var solvedWords = [];
     state.solved.forEach(function (i) { solvedWords = solvedWords.concat(puzzle.groups[i].words); });
     var grid = $("grid");
