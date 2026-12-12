@@ -815,5 +815,15 @@ window.FELADVANYOK = [
       { "level": 3, "title": "Szinte tisztán szénből áll", "words": ["Gyémánt", "Grafit", "Korom", "Antracit"] },
       { "level": 4, "title": "Gyorsabb a hangnál", "words": ["Ostor", "Concorde", "Meteor", "Űrsikló"], "note": "Az ostor hegye csattanáskor átlépi a hangsebességet" }
     ]
+  },
+  {
+    "id": "rsz-082",
+    "start": "2026-12-13",
+    "groups": [
+      { "level": 1, "title": "Ütőhangszerek", "words": ["Cintányér", "Üstdob", "Csörgő", "Xilofon"] },
+      { "level": 2, "title": "Budapesti focicsapatok", "words": ["Honvéd", "Vasas", "Újpest", "Fradi"], "note": "Fradi = Ferencváros" },
+      { "level": 3, "title": "Hüvelyesek", "words": ["Szója", "Lucerna", "Akác", "Lóhere"] },
+      { "level": 4, "title": "Hatszög alakú", "words": ["Méhsejt", "Hópehely", "Ceruza", "Csavaranya"] }
+    ]
   }
 ];
