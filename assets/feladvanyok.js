@@ -825,5 +825,15 @@ window.FELADVANYOK = [
       { "level": 3, "title": "Hüvelyesek", "words": ["Szója", "Lucerna", "Akác", "Lóhere"] },
       { "level": 4, "title": "Hatszög alakú", "words": ["Méhsejt", "Hópehely", "Ceruza", "Csavaranya"] }
     ]
+  },
+  {
+    "id": "rsz-083",
+    "start": "2026-12-14",
+    "groups": [
+      { "level": 1, "title": "Lábbelik", "words": ["Bakancs", "Papucs", "Mokaszin", "Szandál"] },
+      { "level": 2, "title": "A háztetőn található", "words": ["Kémény", "Cserép", "Eresz", "Antenna"] },
+      { "level": 3, "title": "Tőzsdei kifejezések", "words": ["Bika", "Medve", "Osztalék", "Részvény"], "note": "Bika = emelkedő, medve = eső piac" },
+      { "level": 4, "title": "Elhárító mechanizmusok a pszichológiában", "words": ["Elfojtás", "Tagadás", "Projekció", "Regresszió"], "note": "A projekció kivetítés, a regresszió visszalépés egy korábbi fejlődési szintre" }
+    ]
   }
 ];
