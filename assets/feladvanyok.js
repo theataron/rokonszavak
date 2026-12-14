@@ -835,5 +835,15 @@ window.FELADVANYOK = [
       { "level": 3, "title": "Tőzsdei kifejezések", "words": ["Bika", "Medve", "Osztalék", "Részvény"], "note": "Bika = emelkedő, medve = eső piac" },
       { "level": 4, "title": "Elhárító mechanizmusok a pszichológiában", "words": ["Elfojtás", "Tagadás", "Projekció", "Regresszió"], "note": "A projekció kivetítés, a regresszió visszalépés egy korábbi fejlődési szintre" }
     ]
+  },
+  {
+    "id": "rsz-084",
+    "start": "2026-12-15",
+    "groups": [
+      { "level": 1, "title": "Hajótípusok", "words": ["Fregatt", "Uszály", "Komp", "Jacht"] },
+      { "level": 2, "title": "A vár részei", "words": ["Lőrés", "Felvonóhíd", "Vizesárok", "Tömlöc"], "note": "A tömlöc a vár börtöne" },
+      { "level": 3, "title": "Ott maradt a Holdon", "words": ["Golflabda", "Zászló", "Holdjáró", "Családi fotó"], "note": "Shepard golflabdái (Apollo-14), Charlie Duke családi fotója (Apollo-16), holdjárók (Apollo-15-17), zászlók" },
+      { "level": 4, "title": "Kifejezések az ökölvívásban", "words": ["Horog", "Gong", "Szorító", "Kiütés"], "note": "A szorító a ring magyar neve" }
+    ]
   }
 ];
