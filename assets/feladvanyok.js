@@ -845,5 +845,15 @@ window.FELADVANYOK = [
       { "level": 3, "title": "Ott maradt a Holdon", "words": ["Golflabda", "Zászló", "Holdjáró", "Családi fotó"], "note": "Shepard golflabdái (Apollo-14), Charlie Duke családi fotója (Apollo-16), holdjárók (Apollo-15-17), zászlók" },
       { "level": 4, "title": "Kifejezések az ökölvívásban", "words": ["Horog", "Gong", "Szorító", "Kiütés"], "note": "A szorító a ring magyar neve" }
     ]
+  },
+  {
+    "id": "rsz-085",
+    "start": "2026-12-16",
+    "groups": [
+      { "level": 1, "title": "Szigetországok", "words": ["Málta", "Ciprus", "Izland", "Japán"] },
+      { "level": 2, "title": "Laboratóriumi eszközök", "words": ["Lombik", "Pipetta", "Kémcső", "Mozsár"] },
+      { "level": 3, "title": "Szerencsét hoz a néphit szerint", "words": ["Patkó", "Kéményseprő", "Katica", "Malac"] },
+      { "level": 4, "title": "A Szerencsejáték Zrt. játékai", "words": ["Joker", "Luxor", "Kenó", "Puttó"] }
+    ]
   }
 ];
