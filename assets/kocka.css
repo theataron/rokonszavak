@@ -1,0 +1,154 @@
+/* ===== ARCULAT: KOCKA =====
+   Rubik-kocka (magyar találmány): fekete kockatest, fényes matricák. A kijelölt szavak a négy
+   szintszínt kapják a kijelölés sorrendjében, és színes szál köti össze őket (assets/arculat.js).
+   A háttér halvány szóháló: nyelvtani fogalmak, a mondatelemzés aláhúzásaival összekötve.
+   A styles.css után töltődik, és felülírja annak alapértékeit. */
+:root{color-scheme:light;
+  --bg:#F7F7F3;--paper:#FFFFFF;--text:#141414;--text-soft:#55565A;--edge:#DCDCD6;--tile:#EDEDE7;--tile-hover:#E4E4DD;
+  --on-text:#FFFFFF;--text-hover:#333;--backdrop:rgba(20,20,20,.6);--shadow:rgba(0,0,0,.18);
+  --kocka-test:#141414;--matrica:#ECECE8;--hervadt:#3A3A3A;--tabla-szoveg:#D9D9D9;
+  --serif:"Rubik",system-ui,sans-serif;--sans:"Rubik","Segoe UI",system-ui,sans-serif;--betu-szel:.72;
+  --jo-hatter:#E6F8EC;--jo-szegely:#7DDE92}
+/* Sötét mód: éjszakai asztal, a kocka és a matricák ugyanazok (a matrica éjjel is matrica) */
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#121316;--paper:#1B1D21;--text:#F1F1EE;--text-soft:#A4A6AB;--edge:#2E3036;--tile:#24272C;--tile-hover:#2C2F35;
+  --on-text:#121316;--text-hover:#FFFFFF;--backdrop:rgba(0,0,0,.7);--shadow:rgba(0,0,0,.5);
+  --jo-hatter:#18291F;--jo-szegely:#2E6B45}
+
+/* ---------- háttér: „Szálak” (html[data-hatter="szalak"], az arculat.js rajzolja) ----------
+   Négy vastag, metrótérkép-szerű vonal a négy szintszínnel: a kijelölés szálai nagyban. */
+body{background:var(--bg)}
+.hatter-reteg{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,rgba(0,0,0,.45) 32%,rgba(0,0,0,.45) 68%,#000 100%);
+          mask-image:linear-gradient(90deg,#000 0,rgba(0,0,0,.45) 32%,rgba(0,0,0,.45) 68%,#000 100%)}
+@media (max-width:600px){.hatter-reteg{-webkit-mask-image:none;mask-image:none}}
+[data-hatter="szalak"] .hatter-reteg{opacity:.55}
+.hs-burok{stroke:#141414;stroke-width:15;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:.16}
+.hs-szal{stroke-width:9;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+@media (max-width:600px){[data-hatter="szalak"] .hatter-reteg{opacity:.45}}
+:root[data-theme="dark"] .hs-burok{stroke:#000;opacity:.5}
+[data-theme="dark"] [data-hatter="szalak"] .hatter-reteg,[data-theme="dark"] .hatter-reteg{opacity:.42}
+
+/* ---------- fejléc ---------- */
+.site-header{background:color-mix(in srgb,var(--paper) 92%,transparent);border-bottom:3px solid var(--kocka-test);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.brand-name{font-weight:900;letter-spacing:-.025em}
+.nav-link[aria-current="page"]::after{background:linear-gradient(90deg,var(--szint-1) 0 25%,var(--szint-2) 25% 50%,var(--szint-3) 50% 75%,var(--szint-4) 75%)}
+
+/* ---------- cím, mondatelemző aláhúzással ----------
+   jelző: hullámos · alany: egyenes · állítmány: dupla (ahogy az iskolában) */
+.intro h1{font-weight:900;letter-spacing:-.025em;font-size:clamp(28px,7.6vw,42px);line-height:1.18;margin-bottom:10px}
+.ny{text-decoration-line:underline;text-decoration-thickness:3px;text-underline-offset:.2em;text-decoration-skip-ink:none}
+.ny-jelzo{text-decoration-style:wavy;text-decoration-thickness:2.5px}
+.ny-1{text-decoration-color:var(--szint-1)}
+.ny-2{text-decoration-color:var(--szint-2)}
+.ny-alany{text-decoration-style:solid;text-decoration-color:var(--szint-3)}
+.ny-allitmany{text-decoration-style:double;text-decoration-color:var(--szint-4)}
+.intro .how,.intro p{text-shadow:0 0 6px var(--bg),0 0 12px var(--bg),0 0 18px var(--bg)}
+
+/* ---------- a kocka (tábla) ---------- */
+.tabla{background:linear-gradient(155deg,#2A2A2A,#0E0E0E 55%);border-radius:30px;padding:12px 11px 4px;
+  box-shadow:0 9px 0 #000,0 26px 40px -16px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12)}
+.tabla::before{display:none}
+.grid{position:relative}
+
+/* ---------- matricák ---------- */
+.tile{--emel:0px;overflow:visible;font-weight:800;color:#141414;border:0;border-radius:14px;
+  background:linear-gradient(150deg,rgba(255,255,255,.95),rgba(255,255,255,0) 42%),var(--matrica);
+  box-shadow:inset 0 -4px 0 rgba(0,0,0,.14),inset 0 0 0 1px rgba(0,0,0,.08)}
+@media (hover:hover){.tile:hover{background-color:#F8F8F5}}
+.tile:active{transform:scale(.94);box-shadow:inset 0 -2px 0 rgba(0,0,0,.14)}
+/* a kijelölés sorrendje adja a színt: 1. zöld, 2. türkiz, 3. kék, 4. lila */
+.tile[data-n="1"]{--szin:var(--szint-1);--szin-szoveg:var(--szint-sotet-szoveg)}
+.tile[data-n="2"]{--szin:var(--szint-2);--szin-szoveg:var(--szint-sotet-szoveg)}
+.tile[data-n="3"]{--szin:var(--szint-3);--szin-szoveg:var(--szint-vilagos-szoveg)}
+.tile[data-n="4"]{--szin:var(--szint-4);--szin-szoveg:var(--szint-vilagos-szoveg)}
+.tile[aria-pressed="true"]{color:var(--szin-szoveg,#141414);transform:none;
+  background:linear-gradient(150deg,rgba(255,255,255,.55),rgba(255,255,255,0) 42%),var(--szin,var(--szint-1));
+  box-shadow:inset 0 -4px 0 rgba(0,0,0,.22),0 0 0 3px #141414,0 0 0 5.5px var(--szin,var(--szint-1));
+  animation:tekeres .5s cubic-bezier(.3,1.35,.5,1) both}
+.tile[aria-pressed="true"]:active{transform:scale(.95)}
+/* lökéshullám a matrica körül */
+.tile[aria-pressed="true"]::after{content:"";position:absolute;inset:-4px;border-radius:18px;border:3px solid var(--szin,var(--szint-1));pointer-events:none;animation:gyuru .55s ease-out both}
+/* levétel: visszafordul */
+.tile.le{animation:visszatekeres .36s cubic-bezier(.3,1.35,.5,1)}
+/* megvan a négy: együtt billegnek, a Küldés lüktet */
+.grid.negy .tile[aria-pressed="true"]{animation:tekeres .5s cubic-bezier(.3,1.35,.5,1) both,negy 1.1s ease-in-out .5s infinite}
+.grid.negy .tile[data-n="2"]{animation-delay:0s,.58s}
+.grid.negy .tile[data-n="3"]{animation-delay:0s,.66s}
+.grid.negy .tile[data-n="4"]{animation-delay:0s,.74s}
+.grid .tile.shake.shake{animation:razkod .42s ease}
+
+/* ---------- a kijelölést összekötő szál ----------
+   Új szakasz: kicsit a matrica fordulása után indul, és lágyan kirajzolódik. Levett szakasz: visszahúzódik.
+   Ha megvan a négy, fény fut végig rajta 1-től 4-ig. */
+.kotes{position:absolute;left:0;top:0;z-index:4;pointer-events:none;overflow:visible}
+.kotes-burok{stroke:#141414;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.kotes-szal{stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.kotes-pont{stroke:#141414;stroke-width:2;transform-box:fill-box;transform-origin:center}
+.kotes-feny{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;opacity:0}
+.kotes-szakasz.uj .kotes-burok,.kotes-szakasz.uj .kotes-szal{stroke-dasharray:calc(var(--L) * 1px) calc(var(--L) * 1px + 20px);stroke-dashoffset:calc(var(--L) * 1px);
+  animation:huz .42s cubic-bezier(.65,0,.35,1) .1s forwards}
+.kotes-szakasz.uj .elso{animation:pont .3s cubic-bezier(.3,1.7,.5,1) .06s both}
+.kotes-szakasz.uj .utolso{animation:pont .34s cubic-bezier(.3,1.7,.5,1) .5s both}
+.kotes-szakasz.ki{animation:elhalvanyul .26s ease forwards}
+.kotes-szakasz.ki .kotes-burok,.kotes-szakasz.ki .kotes-szal{stroke-dasharray:calc(var(--L) * 1px) calc(var(--L) * 1px + 20px);animation:visszahuz .26s cubic-bezier(.5,0,.75,0) forwards}
+.kotes.teljes .kotes-feny{opacity:.95;stroke-dasharray:14px calc(var(--L) * 1px + 14px);stroke-dashoffset:14px;
+  animation:fut 1.8s cubic-bezier(.45,0,.55,1) infinite;animation-delay:calc(.6s + var(--i) * .32s)}
+@keyframes huz{to{stroke-dashoffset:0}}
+@keyframes visszahuz{from{stroke-dashoffset:0}to{stroke-dashoffset:calc(var(--L) * -1px)}}
+@keyframes elhalvanyul{to{opacity:0}}
+@keyframes pont{0%{transform:scale(0)}100%{transform:scale(1)}}
+@keyframes fut{0%{stroke-dashoffset:14px}30%,100%{stroke-dashoffset:calc(var(--L) * -1px)}}
+
+/* ---------- megfejtett csoportok ---------- */
+.family{border-radius:16px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18);background-image:linear-gradient(150deg,rgba(255,255,255,.4),rgba(255,255,255,0) 40%)}
+.family-title{font-weight:900;font-size:19px;letter-spacing:-.02em}
+
+/* ---------- élet: négy matrica a négy színben ---------- */
+.lives{gap:6px;align-items:center}
+.life{-webkit-mask:none;mask:none;width:15px;height:15px;border-radius:4px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}
+.life:nth-child(1){background:var(--szint-1)}
+.life:nth-child(2){background:var(--szint-2)}
+.life:nth-child(3){background:var(--szint-3)}
+.life:nth-child(4){background:var(--szint-4)}
+.life.used{background:var(--hervadt);opacity:1;transform:scale(.7) rotate(45deg)}
+
+/* ---------- gombok ---------- */
+.btn{background:#fff;color:#141414;border:2.5px solid #141414;border-radius:14px;box-shadow:0 5px 0 #141414;font-weight:800}
+.btn:hover{background:#F2F2EE}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #141414}
+.btn-primary{background:#141414;color:#fff}
+.btn-primary:hover{background:#333}
+/* csak négy kijelölt szónál aktív: ekkor kékre vált és lüktet */
+#btn-submit:not(:disabled){background:var(--szint-3);color:#fff;border-color:#141414;animation:kesz .34s cubic-bezier(.3,1.6,.5,1),lukteto 1.1s ease-in-out .4s infinite}
+.btn:disabled{box-shadow:none;opacity:.35}
+.toast{background:#141414;color:#fff;border-radius:12px;box-shadow:0 4px 0 var(--szint-3)}
+dialog{border:3px solid #141414;border-radius:22px;box-shadow:0 8px 0 #141414}
+.modal-title{font-weight:900;letter-spacing:-.02em}
+.stat-num{font-weight:900}
+
+@keyframes tekeres{0%{transform:perspective(260px) rotateX(-100deg) scale(.9)}60%{transform:perspective(260px) rotateX(14deg) scale(1.06)}100%{transform:perspective(260px) rotateX(0) scale(1)}}
+@keyframes visszatekeres{0%{transform:perspective(260px) rotateX(70deg)}100%{transform:perspective(260px) rotateX(0)}}
+@keyframes gyuru{0%{opacity:1;transform:scale(.92)}100%{opacity:0;transform:scale(1.3)}}
+@keyframes negy{0%,100%{rotate:0deg}25%{rotate:-2.5deg}75%{rotate:2.5deg}}
+@keyframes lukteto{0%,100%{scale:1}50%{scale:1.06}}
+@keyframes razkod{0%,100%{transform:none}15%{transform:translateX(-7px) rotate(-4deg)}35%{transform:translateX(7px) rotate(4deg)}55%{transform:translateX(-5px) rotate(-2deg)}75%{transform:translateX(4px)}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important}}
+
+/* ---------- sötét mód: ami a világos módban fixen fehér/fekete ---------- */
+:root[data-theme="dark"] .site-header{border-bottom-color:#000}
+:root[data-theme="dark"] .tabla{box-shadow:0 0 0 1px rgba(255,255,255,.09),0 9px 0 #000,0 26px 40px -16px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.12)}
+:root[data-theme="dark"] .btn{background:var(--paper);color:var(--text);border-color:#46484F;box-shadow:0 5px 0 #000}
+:root[data-theme="dark"] .btn:hover{background:var(--tile-hover)}
+:root[data-theme="dark"] .btn:active{box-shadow:0 1px 0 #000}
+:root[data-theme="dark"] .btn-primary{background:#F1F1EE;color:#141414;border-color:#F1F1EE}
+:root[data-theme="dark"] .btn-primary:hover{background:#FFFFFF}
+:root[data-theme="dark"] #btn-submit:not(:disabled){background:var(--szint-3);color:#fff;border-color:#000}
+:root[data-theme="dark"] .toast{background:#F1F1EE;color:#141414}
+:root[data-theme="dark"] dialog{border-color:#46484F;box-shadow:0 8px 0 #000}
+
+/* ---------- szöveges oldalak (archívum, szabályok, adatvédelem…) ---------- */
+h1,h2,h3{letter-spacing:-.02em}
+/* ahol nincs játéktábla, a háttérvonalak ne zavarják az olvasást */
+body:not(:has(#grid)) .hatter-reteg{opacity:.22}
+@media (max-width:600px){body:not(:has(#grid)) .hatter-reteg{display:none}}

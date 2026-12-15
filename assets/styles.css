@@ -1,39 +1,54 @@
-/* ===== DESIGN: colours and fonts (change them here) ===== */
+/* ===== ARCULAT: színek és betűk (itt kell átírni őket) =====
+   A tábla diófa, a szavak juharfa korongok, a kijelölés napraforgó, a tévedések
+   festett tulipánok — mint egy tulipános láda. A szintek négy színe jelentést hordoz,
+   ezért mindkét témában ugyanaz. */
 :root{
   color-scheme:light;
-  --bg:#FFFFFF;         /* page background */
-  --tile:#FFF8DC;       /* unsolved tile (light yellow), also quiet fills (menu hover, bars) */
-  --tile-szegely:#9C8430; /* 1px tile border: the tile alone barely shows on white; this is 3.65:1 on white, 3.42:1 on the tile */
-  --tile-melyseg:none;  /* inset bottom edge on tiles (dark mode only) */
-  --kijelolt-gyuru:#4E4187; /* 2px ring around selected tiles */
-  --text:#1A1F2B;       /* main text, selected tiles, buttons */
-  --paper:#FFFFFF;      /* header, dialogs, cards */
-  --text-soft:#555C68;  /* secondary text */
-  --edge:#D2DAB8;       /* lines, card edges */
-  --tile-hover:#FFF1C4;
-  --on-text:#FFFFFF;    /* text on --text (selected tile, primary button) */
-  --text-hover:#2E3546;
-  --backdrop:rgba(26,31,43,.5);
-  --shadow:rgba(26,31,43,.12);
-  /* Level colours: identical in both themes, they carry meaning */
-  --szint-1:#7DDE92;    /* text on it: #1A1F2B */
-  --szint-2:#2EBFA5;    /* text on it: #1A1F2B */
-  --szint-3:#2B76C6;    /* text on it: #FFFFFF */
-  --szint-4:#4E4187;    /* text on it: #FFFFFF */
+  --bg:#EDF0EF;         /* oldal háttere: kékített meszelt fal */
+  --paper:#F8F9F7;      /* fejléc, ablakok, kártyák */
+  --text:#2B211B;       /* fő szöveg */
+  --text-soft:#5C5F61;  /* másodlagos szöveg */
+  --edge:#D2D8D6;       /* vonalak, kártyaszélek */
+  --tile:#F3EAD8;       /* halk kitöltések (menü hover, sávok) */
+  --tile-hover:#EDE1C8;
+  --on-text:#F8F9F7;    /* szöveg a --text színen */
+  --text-hover:#3B2A20;
+  --backdrop:rgba(43,33,27,.55);
+  --shadow:rgba(43,33,27,.16);
+  /* a tábla és a korongok */
+  --dio:#3B2A20;        /* diófa tábla, elsődleges gomb */
+  --dio-sotet:#24190F;  /* a tábla alsó éle */
+  --dio-erezet:rgba(255,226,180,.035);
+  --festes:rgba(245,183,49,.32); /* a táblára festett belső keret */
+  --juhar:#F6EAD3;      /* szókorong */
+  --juhar-hover:#FFF4E0;
+  --juhar-el:#BC9A69;   /* a korong vastagsága */
+  --korong-szoveg:#2B1F18;
+  --napraforgo:#F5B731; /* kijelölt korong, kész Küldés gomb */
+  --napraforgo-el:#B5800F;
+  --paprika:#E0482F;    /* tulipán */
+  --hervadt:#7A6A5C;    /* elhasznált tulipán */
+  --tabla-szoveg:#EADCC2;
+  /* Szintszínek: mindkét témában azonosak, jelentést hordoznak */
+  --szint-1:#7DDE92;    /* rajta: #1A1F2B */
+  --szint-2:#2EBFA5;    /* rajta: #1A1F2B */
+  --szint-3:#2B76C6;    /* rajta: #FFFFFF */
+  --szint-4:#4E4187;    /* rajta: #FFFFFF */
   --szint-sotet-szoveg:#1A1F2B;
   --szint-vilagos-szoveg:#FFFFFF;
-  --serif:"Alegreya", Georgia, "Times New Roman", serif;
-  --sans:"Alegreya Sans", "Segoe UI", system-ui, sans-serif;
+  --serif:"Young Serif", Georgia, "Times New Roman", serif;
+  --sans:"Familjen Grotesk", "Segoe UI", system-ui, sans-serif;
   /* Jo hir hattere a napi osszevetesnel: a --szint-1 halvany valtozata */
-  --jo-hatter:#E9F9EE; --jo-szegely:#9FD9AE;
+  --jo-hatter:#E4F5E8; --jo-szegely:#9FD9AE;
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#151922; --tile:#262E3D; --text:#F8FFE5;
-  --tile-szegely:#262E3D; --tile-melyseg:inset 0 -3px 0 #353F52;
-  --paper:#1D2330; --text-soft:#A9B1BE; --edge:#353F52; --tile-hover:#303A4C;
-  --on-text:#151922; --text-hover:#FFFFFF;
-  --backdrop:rgba(0,0,0,.65); --shadow:rgba(0,0,0,.4);
+  --bg:#15181C; --paper:#1E2227; --text:#EEF0EC; --text-soft:#A6ACB0; --edge:#30363D;
+  --tile:#262B31; --tile-hover:#2F353C; --on-text:#15181C; --text-hover:#FFFFFF;
+  --backdrop:rgba(0,0,0,.65); --shadow:rgba(0,0,0,.45);
+  --dio:#30231A; --dio-sotet:#120C08; --festes:rgba(245,183,49,.22);
+  --juhar:#EADCC0; --juhar-hover:#F4E8D0; --juhar-el:#9C7D52;
+  --hervadt:#5E5248;
   --jo-hatter:#1C2A22; --jo-szegely:#30503B;
 }
 *{box-sizing:border-box}
@@ -43,19 +58,20 @@ a{color:inherit}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--text);outline-offset:2px}
 [hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ===== HEADER ===== */
 .site-header{background:var(--paper);border-bottom:1px solid var(--edge)}
 .header-inner{max-width:760px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
 .brand{color:var(--text);display:flex;align-items:center;gap:8px;text-decoration:none;margin-right:auto;padding:4px 0}
 .brand svg{width:clamp(26px,7vw,36px);height:clamp(26px,7vw,36px);flex:none}
-.brand-name{font-family:var(--serif);font-weight:800;font-size:clamp(19px,5vw,27px);line-height:1;letter-spacing:-0.01em}
+.brand-name{font-family:var(--serif);font-weight:800;font-size:clamp(20px,5vw,27px);line-height:1;letter-spacing:-0.01em}
 .main-nav{display:flex;align-items:center;gap:2px}
-.nav-link{position:relative;text-decoration:none;font-weight:500;padding:8px 9px;border-radius:8px;white-space:nowrap}
+.nav-link{position:relative;text-decoration:none;font-weight:500;padding:8px 9px;border-radius:10px;white-space:nowrap}
 .nav-link:hover{background:var(--tile)}
-.nav-link[aria-current="page"]{font-weight:800}
-.nav-link[aria-current="page"]::after{content:"";position:absolute;left:9px;right:9px;bottom:3px;height:2px;border-radius:2px;background:var(--text)}
-.icon-btn{border:0;background:transparent;width:36px;height:36px;border-radius:8px;display:grid;place-items:center;cursor:pointer}
+.nav-link[aria-current="page"]{font-weight:700}
+.nav-link[aria-current="page"]::after{content:"";position:absolute;left:9px;right:9px;bottom:3px;height:3px;border-radius:2px;background:var(--napraforgo)}
+.icon-btn{border:0;background:transparent;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;cursor:pointer}
 .icon-btn:hover{background:var(--tile)}
 .icon-sun{display:none}
 :root[data-theme="dark"] .icon-sun{display:block}
@@ -75,59 +91,83 @@ button{font:inherit;color:inherit}
 }
 
 /* ===== LAYOUT ===== */
-main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:26px 16px 36px}
+main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:22px 12px 36px}
 @media (min-width:600px){
-  main{padding-top:18px}
+  main{padding:18px 16px 36px}
   .intro .how{max-width:none}
 }
-.game{max-width:520px;margin:0 auto}
-.intro{text-align:center}
-.intro h1{font-family:var(--serif);font-weight:700;font-size:clamp(25px,6.2vw,34px);line-height:1.12;margin:0 0 6px}
+.game{max-width:540px;margin:0 auto}
+.intro{text-align:center;padding:0 4px}
+.intro h1{font-family:var(--serif);font-weight:800;font-size:clamp(24px,6vw,33px);line-height:1.15;margin:0 0 6px;letter-spacing:-0.01em}
 .intro p{margin:0;color:var(--text-soft)}
 .intro .how{color:var(--text);margin:0 auto 6px;max-width:420px}
 .practice-note{display:inline-block;margin-top:12px;padding:5px 14px;border-radius:999px;background:var(--paper);border:1px solid var(--edge);font-size:14px;color:var(--text)}
 .practice-note a{font-weight:700}
-/* The toast floats just above the grid (over the date line) so it needs no space of its own */
+/* The toast floats just above the board (over the date line) so it needs no space of its own */
 .toast-area{position:relative;display:flex;justify-content:center;height:16px}
-.toast{position:absolute;bottom:4px;z-index:5;max-width:100%;text-align:center;background:var(--text);color:var(--on-text);padding:6px 14px;border-radius:999px;font-size:15px;font-weight:500;box-shadow:0 4px 14px var(--shadow);animation:pop .18s ease-out}
+.toast{position:absolute;bottom:4px;z-index:5;max-width:100%;text-align:center;background:var(--dio);color:var(--tabla-szoveg);padding:7px 16px;border-radius:999px;font-size:15px;font-weight:600;box-shadow:0 3px 0 var(--dio-sotet),0 8px 18px var(--shadow);animation:pop .22s cubic-bezier(.3,1.5,.5,1)}
 
-/* ===== TILES ===== */
-.families{display:flex;flex-direction:column;gap:10px}
-.families:not(:empty){margin-bottom:10px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;container-type:inline-size}
+/* ===== A TÁBLA (diófa) ===== */
+.tabla{position:relative;margin-top:4px;padding:12px 10px 8px;border-radius:24px;
+  background:
+    radial-gradient(120% 90% at 50% 0%,rgba(255,220,170,.10),transparent 60%),
+    repeating-linear-gradient(97deg,var(--dio-erezet) 0 2px,transparent 2px 9px,var(--dio-erezet) 9px 10px,transparent 10px 23px),
+    var(--dio);
+  box-shadow:0 5px 0 var(--dio-sotet),0 18px 30px -14px rgba(36,25,15,.55)}
+/* festett belső keret, mint a tulipános láda tábláin */
+.tabla::before{content:"";position:absolute;inset:5px;border:1.5px solid var(--festes);border-radius:19px;pointer-events:none}
+@media (min-width:600px){.tabla{padding:16px 16px 10px}}
+
+/* ===== TILES (juharfa korongok) ===== */
+.families{display:flex;flex-direction:column;gap:9px}
+.families:not(:empty){margin-bottom:9px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;container-type:inline-size}
 /* Rounded rectangles (radius 18px, never below 14px). Font size comes from data-meret (set from the word length in jatek.js):
    s = 1–8, m = 9 letters on one line; l = 10–12 (10 still on one line, 11–12 on two), xl = 13+ letters on two lines. --tile-max is the largest size,
    and where the tile is narrower the size shrinks so that --betuk letters (per line, set in jatek.js) still fit.
    Pure CSS, nothing is measured. Breaks may fall anywhere, never with a hyphen, unless the workbook marks the
    break point with | (e.g. Csillag|szóró): then jatek.js puts a <wbr> there and the word breaks only at that point. */
-.tile{--tile-max:17px;height:78px;min-width:0;display:flex;align-items:center;justify-content:center;padding:6px 3px;border:1px solid var(--tile-szegely);border-radius:18px;background:var(--tile);box-shadow:var(--tile-melyseg);font-weight:700;font-size:var(--tile-max);line-height:1.1;text-align:center;text-transform:uppercase;letter-spacing:0;hyphens:none;-webkit-hyphens:none;overflow-wrap:anywhere;overflow:hidden;cursor:pointer;transition:background-color .12s ease,transform .1s ease}
+.tile{--tile-max:17px;position:relative;height:76px;min-width:0;display:flex;align-items:center;justify-content:center;padding:6px 3px;border:0;border-radius:18px;
+  background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 45%),var(--juhar);color:var(--korong-szoveg);
+  box-shadow:0 4px 0 var(--juhar-el),0 6px 8px rgba(0,0,0,.28);
+  font-weight:700;font-size:var(--tile-max);line-height:1.1;text-align:center;text-transform:uppercase;letter-spacing:0;hyphens:none;-webkit-hyphens:none;overflow-wrap:anywhere;overflow:hidden;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  transition:transform .16s cubic-bezier(.3,1.6,.5,1),box-shadow .16s ease,background-color .12s ease}
 .tile[data-meret="m"]{--tile-max:15px}
 .tile[data-meret="l"]{--tile-max:14px}
 .tile[data-meret="xl"]{--tile-max:12px}
 @media (min-width:600px){
-  .tile{--tile-max:20px;height:90px}
+  .grid{gap:10px}
+  .tile{--tile-max:20px;height:88px}
   .tile[data-meret="m"]{--tile-max:17px}
   .tile[data-meret="l"]{--tile-max:16px}
   .tile[data-meret="xl"]{--tile-max:14px}
 }
-/* Tile text width = (grid - 3 gaps) / 4 - border - padding; an uppercase letter is at most ~0.6em wide, plus 0.4em slack for wide letters (M, O, Ö). */
+/* Tile text width = (grid - 3 gaps) / 4 - padding; a bold Familjen capital is at most ~0.68em wide, plus 0.4em slack for wide letters (M, O, Ö). */
 @supports (width:1cqi){
-  .tile{font-size:min(var(--tile-max),calc(((100cqi - 30px) / 4 - 8px) / (var(--betuk,9) * 0.6 + 0.4)))}
+  .tile{font-size:min(var(--tile-max),calc(((100cqi - 30px) / 4 - 6px) / (var(--betuk,9) * var(--betu-szel,0.68) + 0.4)))}
 }
-.tile:hover{background:var(--tile-hover)}
-.tile:active{transform:translateY(1px)}
-.tile[aria-pressed="true"]{background:var(--text);color:var(--on-text);border-color:var(--text);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--kijelolt-gyuru);transform:scale(.95)}
-.tile[aria-pressed="true"]:active{transform:scale(.93)}
-.tile.shake{animation:shake .32s ease}
+@media (hover:hover){.tile:hover{background-color:var(--juhar-hover)}}
+.tile:active{transform:translateY(3px);box-shadow:0 1px 0 var(--juhar-el),0 2px 3px rgba(0,0,0,.25)}
+/* kijelölve: napraforgóra festve, kicsit kiemelkedik */
+.tile[aria-pressed="true"]{background-color:var(--napraforgo);background-image:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 45%);
+  box-shadow:0 6px 0 var(--napraforgo-el),0 10px 14px rgba(0,0,0,.35);transform:translateY(-3px)}
+.tile[aria-pressed="true"]:active{transform:translateY(1px);box-shadow:0 2px 0 var(--napraforgo-el),0 3px 4px rgba(0,0,0,.3)}
+.tile.shake{animation:shake .36s ease}
+/* keverés: a korongok megbillennek, mintha összerázták volna őket */
+.grid.kevert .tile{animation:kever .34s cubic-bezier(.3,1.5,.5,1) both}
+.grid.kevert .tile:nth-child(3n+1){animation-delay:.02s}
+.grid.kevert .tile:nth-child(3n+2){animation-delay:.05s;animation-name:kever2}
+.grid.kevert .tile:nth-child(3n){animation-delay:.08s}
 
 /* ===== SOLVED GROUPS (pills) ===== */
-.family{border-radius:999px;padding:14px 30px 16px;text-align:center}
+.family{border-radius:999px;padding:13px 28px 15px;text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.25)}
 .family[data-level="1"]{background:var(--szint-1);color:var(--szint-sotet-szoveg)}
 .family[data-level="2"]{background:var(--szint-2);color:var(--szint-sotet-szoveg)}
 .family[data-level="3"]{background:var(--szint-3);color:var(--szint-vilagos-szoveg)}
 .family[data-level="4"]{background:var(--szint-4);color:var(--szint-vilagos-szoveg)}
 .family-head{display:flex;align-items:center;justify-content:center;gap:8px}
-.family-title{font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.2;margin:0}
+.family-title{font-family:var(--serif);font-weight:800;font-size:18.5px;line-height:1.2;margin:0}
 .pips{display:inline-flex;gap:3px;flex:none}
 .pip{width:7px;height:7px;border-radius:50%;border:1.5px solid currentColor}
 .pip.on{background:currentColor}
@@ -135,34 +175,57 @@ main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:26px 16px 36px}
 .tree::before{content:"";position:absolute;left:50%;top:0;width:1.5px;height:6px;background:currentColor;transform:translateX(-50%)}
 .tree::after{content:"";position:absolute;top:6px;left:12.5%;right:12.5%;height:1.5px;background:currentColor}
 .tree i{justify-self:center;width:1.5px;height:10px;margin-top:6px;background:currentColor;transform-origin:top}
-.family-words{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 2px;overflow-wrap:anywhere;hyphens:none;-webkit-hyphens:none;margin:0;font-weight:700;font-size:clamp(12px,3.3vw,16px);line-height:1.15;letter-spacing:-0.01em;container-type:inline-size}
+.family-words{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 2px;overflow-wrap:anywhere;hyphens:none;-webkit-hyphens:none;margin:0;font-weight:700;font-size:clamp(12px,3.3vw,16px);line-height:1.15;letter-spacing:-0.005em;container-type:inline-size}
 /* Each word stays on one line so the pill never grows taller: long words shrink to fit their quarter
    (--betuk = letter count, set in jatek.js; a lowercase letter is at most ~0.55em wide, plus 0.3em slack). */
 @supports (width:1cqi){
   .family-words{grid-auto-rows:1.15em;align-items:center}
   .family-words span{font-size:min(1em,calc((100cqi - 6px) / 4 / (var(--betuk,6) * 0.55 + 0.3)))}
 }
-.family-note{margin:8px 0 0;font-size:13.5px;line-height:1.35;opacity:.9}
-.family.animate{animation:rise .3s ease-out both}
-.family.animate .tree::after{animation:grow-x .35s ease-out .15s both}
-.family.animate .tree i{animation:grow-y .25s ease-out .45s both}
+.family-note{margin:8px 0 0;font-size:13.5px;line-height:1.35;opacity:.92}
+/* megtalált csoport: lepecsételve a helyére ugrik */
+.family.animate{animation:pecset .48s cubic-bezier(.3,1.55,.45,1) both}
+.family.animate .tree::after{animation:grow-x .35s ease-out .2s both}
+.family.animate .tree i{animation:grow-y .25s ease-out .5s both}
 
-/* ===== STATUS + BUTTONS ===== */
-.status{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 12px;color:var(--text-soft);font-size:15px}
-.lives{display:inline-flex;gap:7px}
-.life{width:12px;height:12px;border-radius:50% 0 50% 0;background:var(--text);transition:opacity .25s,transform .25s}
-.life.used{opacity:.15;transform:scale(.75)}
-.controls{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
-.btn{border:1.5px solid var(--text);background:transparent;border-radius:999px;padding:9px 18px;font-weight:700;font-size:16px;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
-.btn:hover{background:var(--paper)}
-.btn-primary{background:var(--text);color:var(--on-text)}
+/* ===== A TÁBLA ALJA: tulipánok + hang ===== */
+.tabla-lab{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;margin-top:10px;padding:0 4px 0 8px}
+.status{display:flex;align-items:center;gap:10px;color:var(--tabla-szoveg);font-size:14.5px;font-weight:500}
+.lives{display:inline-flex;gap:5px;align-items:flex-end}
+/* festett tulipán; ha elhasználtad, elhervad */
+.life{width:15px;height:20px;background:var(--paprika);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 20'%3E%3Cpath d='M7.5 1.2C6 3 5.4 4.6 5.4 6.3 4.3 4.6 2.7 3.6 1 3.4c-.3 3.6 1 6.7 3.6 8 1 .5 1.8.6 2.9.6s1.9-.1 2.9-.6c2.6-1.3 3.9-4.4 3.6-8-1.7.2-3.3 1.2-4.4 2.9 0-1.7-.6-3.3-2.1-5.1z'/%3E%3Cpath d='M6.8 12.2h1.4V19.4H6.8z'/%3E%3Cpath d='M7.5 17.5c-.4-1.8-1.9-3-3.9-3.2.4 1.9 1.9 3.2 3.9 3.2zm0 0c.4-1.8 1.9-3 3.9-3.2-.4 1.9-1.9 3.2-3.9 3.2z'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 20'%3E%3Cpath d='M7.5 1.2C6 3 5.4 4.6 5.4 6.3 4.3 4.6 2.7 3.6 1 3.4c-.3 3.6 1 6.7 3.6 8 1 .5 1.8.6 2.9.6s1.9-.1 2.9-.6c2.6-1.3 3.9-4.4 3.6-8-1.7.2-3.3 1.2-4.4 2.9 0-1.7-.6-3.3-2.1-5.1z'/%3E%3Cpath d='M6.8 12.2h1.4V19.4H6.8z'/%3E%3Cpath d='M7.5 17.5c-.4-1.8-1.9-3-3.9-3.2.4 1.9 1.9 3.2 3.9 3.2zm0 0c.4-1.8 1.9-3 3.9-3.2-.4 1.9-1.9 3.2-3.9 3.2z'/%3E%3C/svg%3E") center/contain no-repeat;
+  transform-origin:50% 100%;transition:background-color .4s ease,transform .5s cubic-bezier(.3,1.4,.5,1),opacity .4s ease}
+.life.used{background:var(--hervadt);opacity:.7;transform:rotate(24deg) scale(.82)}
+.hang-gomb{flex:none;width:44px;height:44px;margin-right:-4px;border:0;border-radius:12px;background:transparent;color:var(--tabla-szoveg);display:grid;place-items:center;cursor:pointer;opacity:.85}
+.hang-gomb:hover{opacity:1;background:rgba(255,255,255,.06)}
+.hang-gomb:focus-visible{outline-color:var(--napraforgo)}
+.hang-gomb .hang-ki,.hang-gomb[aria-pressed="false"] .hang-be{display:none}
+.hang-gomb[aria-pressed="false"] .hang-ki{display:block}
+/* keskeny telefonon a felirat helyett elég a négy tulipán (a felolvasó a #lives címkéjét mondja) */
+@media (max-width:359px){.status > span:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+
+/* ===== BUTTONS ===== */
+.controls{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{border:2px solid var(--dio);background:var(--paper);color:var(--text);border-radius:999px;padding:9px 18px;font-weight:700;font-size:16px;cursor:pointer;text-decoration:none;display:inline-block;text-align:center;
+  box-shadow:0 3px 0 var(--dio);-webkit-tap-highlight-color:transparent;transition:transform .1s ease,box-shadow .1s ease,background-color .15s ease}
+:root[data-theme="dark"] .btn{border-color:#5A4636;box-shadow:0 3px 0 #000}
+.btn:hover{background:var(--tile)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--dio)}
+.btn-primary{background:var(--dio);color:var(--tabla-szoveg)}
 .btn-primary:hover{background:var(--text-hover)}
-.btn:disabled{opacity:.35;cursor:not-allowed}
+:root[data-theme="dark"] .btn-primary{background:var(--juhar);color:var(--korong-szoveg);border-color:var(--juhar);box-shadow:0 3px 0 var(--juhar-el)}
+/* négy szó kijelölve: a Küldés napraforgóra vált, hogy hívogasson */
+#btn-submit:not(:disabled){background:var(--napraforgo);color:var(--korong-szoveg);border-color:var(--dio);animation:kesz .34s cubic-bezier(.3,1.6,.5,1)}
+:root[data-theme="dark"] #btn-submit:not(:disabled){border-color:var(--napraforgo);box-shadow:0 3px 0 var(--napraforgo-el)}
+.btn:disabled{opacity:.38;cursor:not-allowed;box-shadow:none;transform:none}
 @media (max-width:419px){
-  .controls{gap:6px}
+  .controls{gap:7px}
   .controls .btn{padding:8px 12px;font-size:15px}
 }
-.end{text-align:center;margin-top:18px}
+@media (max-width:345px){.controls{gap:5px}.controls .btn{padding:8px 9px;font-size:14px}}
+.end{text-align:center;margin-top:20px}
 .end .btn{margin:4px}
 .end p{margin:0 0 12px;font-size:18px}
 .next-info{text-align:center;color:var(--text-soft);font-size:15px;margin:24px 0 0}
@@ -172,7 +235,7 @@ main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:26px 16px 36px}
 .szoveg{max-width:600px;margin:0 auto}
 .szoveg h1{font-family:var(--serif);font-weight:800;font-size:clamp(30px,7vw,42px);line-height:1.1;margin:0 0 12px}
 .szoveg .lead{font-size:20px;line-height:1.45;margin:0 0 8px}
-.szoveg h2{font-family:var(--serif);font-weight:700;font-size:23px;margin:32px 0 8px}
+.szoveg h2{font-family:var(--serif);font-weight:800;font-size:23px;margin:32px 0 8px}
 .szoveg p{margin:0 0 12px}
 .szoveg ol,.szoveg ul:not(.level-list){margin:0 0 12px;padding-left:22px}
 .szoveg ol li,.szoveg ul:not(.level-list) li{margin:0 0 8px;padding-left:4px}
@@ -186,7 +249,7 @@ main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:26px 16px 36px}
 
 /* ===== ARCHIVE ===== */
 .honap{margin:0 0 22px}
-.honap h2{font-family:var(--serif);font-weight:700;font-size:21px;margin:0 0 10px}
+.honap h2{font-family:var(--serif);font-weight:800;font-size:21px;margin:0 0 10px}
 .honap-racs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .arch-kartya{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;background:var(--paper);border:1px solid var(--edge);text-decoration:none}
 .arch-kartya:hover{border-color:var(--text)}
@@ -204,18 +267,18 @@ main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:26px 16px 36px}
 .megoldas summary{cursor:pointer;font-weight:700;padding:12px 0}
 .megoldas ul{list-style:none;margin:0 0 12px;padding:0}
 .megoldas li{margin:0 0 10px}
-.megoldas .cim{font-family:var(--serif);font-weight:700}
+.megoldas .cim{font-family:var(--serif);font-weight:800}
 .megoldas .megj{color:var(--text-soft);font-size:14.5px}
 
 /* ===== DIALOG ===== */
-dialog{border:0;border-radius:18px;padding:0;width:calc(100% - 32px);max-width:420px;background:var(--paper);color:var(--text)}
+dialog{border:0;border-radius:24px;box-shadow:0 6px 0 var(--dio),0 24px 50px -20px rgba(0,0,0,.5);padding:0;width:calc(100% - 32px);max-width:420px;background:var(--paper);color:var(--text)}
 dialog::backdrop{background:var(--backdrop)}
 .modal-body{padding:26px 22px 22px}
 .modal-close{position:absolute;top:10px;right:10px}
 .modal-title{font-family:var(--serif);font-weight:800;font-size:30px;line-height:1.1;margin:0 0 4px;padding-right:36px}
 .modal-sub{margin:0;color:var(--text-soft)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0 18px;text-align:center}
-.stat-num{font-family:var(--serif);font-weight:700;font-size:30px;line-height:1}
+.stat-num{font-family:var(--serif);font-weight:800;font-size:30px;line-height:1}
 .stat-label{font-size:13px;line-height:1.2;color:var(--text-soft);margin-top:4px}
 .dist-title{font-size:16px;font-weight:700;margin:0 0 8px}
 .dist-row{display:grid;grid-template-columns:104px 1fr;align-items:center;gap:8px;margin:5px 0;font-size:14px}
@@ -231,7 +294,7 @@ dialog::backdrop{background:var(--backdrop)}
 /* ===== OSSZEVETES A TOBBI JATEKOSSAL ===== */
 .szakasz-cim{font-size:16px;font-weight:700;margin:22px 0 10px}
 .osszevetes{background:var(--tile);border:1px solid var(--edge);border-radius:14px;padding:13px 15px;margin:0}
-.osszevetes-fo{font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.3;margin:0}
+.osszevetes-fo{font-family:var(--serif);font-weight:800;font-size:19px;line-height:1.3;margin:0}
 .osszevetes-fo strong{font-weight:800;font-size:1.3em}
 .osszevetes-alatt{font-size:13px;line-height:1.35;color:var(--text-soft);margin:6px 0 0}
 /* 50% felett jo hir: halvanyzold hatter */
@@ -254,7 +317,7 @@ dialog::backdrop{background:var(--backdrop)}
 
 /* ===== HOMEPAGE TEXT (below the game, quieter than the game) ===== */
 .ismerteto{max-width:560px;margin:72px auto 0;padding-top:28px;border-top:1px solid var(--edge);color:var(--text-soft);font-size:15px;line-height:1.55}
-.ismerteto h2{font-family:var(--serif);font-weight:700;font-size:20px;line-height:1.25;color:var(--text);margin:28px 0 6px}
+.ismerteto h2{font-family:var(--serif);font-weight:800;font-size:20px;line-height:1.25;color:var(--text);margin:28px 0 6px}
 .ismerteto h2:first-child{margin-top:0}
 .ismerteto h3{font-size:15.5px;font-weight:700;color:var(--text);margin:18px 0 2px}
 .ismerteto p{margin:0 0 10px}
@@ -289,10 +352,14 @@ dialog::backdrop{background:var(--backdrop)}
 .suti-gombok .btn{padding:8px 16px;font-size:15px}
 
 @keyframes pop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes shake{0%,100%{transform:translateY(-3px)}20%{transform:translate(-5px,-3px) rotate(-2deg)}45%{transform:translate(5px,-3px) rotate(2deg)}70%{transform:translate(-3px,-3px)}}
 @keyframes rise{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes grow-x{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes grow-y{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes pecset{0%{opacity:0;transform:translateY(10px) scale(.86)}55%{opacity:1;transform:translateY(-3px) scale(1.04)}100%{opacity:1;transform:none}}
+@keyframes kever{0%{transform:none}40%{transform:translateY(-4px) rotate(-3deg)}100%{transform:none}}
+@keyframes kever2{0%{transform:none}40%{transform:translateY(-3px) rotate(3deg)}100%{transform:none}}
+@keyframes kesz{0%{transform:scale(1)}50%{transform:scale(1.07)}100%{transform:scale(1)}}
 /* ===== MIKULÁS (rsz-075, dec. 6., 1-es csoport) ===== */
 .family{position:relative}
 .family-title{position:relative}

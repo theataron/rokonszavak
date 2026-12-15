@@ -64,13 +64,20 @@ ICONS = """<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#FFFFFF">"""
+<meta name="theme-color" content="#F7F7F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)">"""
+
+
+# A főoldal címe mondatelemző aláhúzással, ahogy az iskolában: jelző hullámos,
+# alany egyenes, állítmány dupla (színük a négy szintszín, lásd kocka.css)
+CIM_ELEMZETT = ('<span class="ny ny-jelzo ny-1">Melyik</span> <span class="ny ny-jelzo ny-2">négy</span> '
+                '<span class="ny ny-alany">szó</span> <span class="ny ny-allitmany">illik össze</span>?')
 
 
 def head(title, desc, path, depth, extra=""):
     base = "../" * depth if depth else ""
     return f"""<!DOCTYPE html>
-<html lang="hu">
+<html lang="hu" data-hatter="szalak">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -101,8 +108,10 @@ def head(title, desc, path, depth, extra=""):
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{asset('styles.css', base)}">
+<link rel="stylesheet" href="{asset('kocka.css', base)}">
+<script src="{asset('arculat.js', base)}" defer></script>
 <script src="{asset('suti.js', base)}"></script>
 {extra}</head>
 <body>
@@ -147,12 +156,21 @@ GAME = """  <section class="game" aria-labelledby="game-title">
 
     <div class="toast-area" role="status" aria-live="polite"><span class="toast" id="toast" hidden></span></div>
 
-    <div class="families" id="families"></div>
-    <div class="grid" id="grid" role="group" aria-label="Szavak" lang="hu"></div>
+    <div class="tabla">
+      <div class="families" id="families"></div>
+      <div class="grid" id="grid" role="group" aria-label="Szavak" lang="hu"></div>
 
-    <div class="status" id="status">
-      <span>Hátralévő tévedések:</span>
-      <span class="lives" id="lives"></span>
+      <div class="tabla-lab">
+        <div class="status" id="status">
+          <span>Hátralévő tévedések:</span>
+          <span class="lives" id="lives"></span>
+        </div>
+        <button class="hang-gomb" id="btn-hang" type="button" aria-pressed="true" title="Hangok be/ki">
+          <svg class="hang-be" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="hang-ki" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="sr-only">Hangok</span>
+        </button>
+      </div>
     </div>
     <div class="controls" id="controls">
       <button class="btn" id="btn-shuffle" type="button">Keverés</button>
@@ -307,6 +325,7 @@ def scripts(depth, cfg=None):
     cfg_line = f'<script>window.RSZ = {json.dumps(cfg, ensure_ascii=False)};</script>\n' if cfg else ""
     return f"""{cfg_line}<script src="{asset('feladvanyok.js', base)}"></script>
 <script src="{asset('statisztika.js', base)}"></script>
+<script src="{asset('hang.js', base)}"></script>
 <script src="{asset('jatek.js', base)}"></script>
 <script src="{asset('tema.js', base)}"></script>
 </body>
@@ -328,7 +347,7 @@ def build_index():
                  "Napi szójáték és ingyenes online rejtvény magyarul: minden nap 16 szó, négy rejtett csoport. "
                  "Találd meg, mi köti össze őket!", "/", 0, GYIK_JSONLD)
             + header("jatek", 0)
-            + "<main>\n" + (GAME % {"h1": "Melyik négy szó illik össze?", "lead": lead})
+            + "<main>\n" + (GAME % {"h1": CIM_ELEMZETT, "lead": lead})
             + "\n" + ISMERTETO + "</main>\n\n"
             + DIALOG + "\n" + footer(0) + "\n" + scripts(0, {"mode": "aktualis"}))
     write("index.html", html)

@@ -53,6 +53,8 @@
     PUZZLES.forEach(function (p) { if (p.start <= day) found = p; });
     return found;
   }
+  /* Hangok (assets/hang.js). Ha a hangfájl nincs betöltve, egyszerűen csendben marad. */
+  function hang(nev, a) { if (window.rszHang) window.rszHang(nev, a); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
   /* ---------- tárolás ---------- */
@@ -320,7 +322,10 @@
         if (reszek) b.innerHTML = reszek.map(esc).join("<wbr>"); else b.textContent = word;
         b.dataset.word = word; b.dataset.meret = len <= 8 ? "s" : len <= 9 ? "m" : len <= 12 ? "l" : "xl";
         /* Betűk egy sorban: 10-ig egy sor, fölötte két sor (jelölt törésnél a leghosszabb rész). A CSS ebből számolja a betűméretet. */
-        var sorban = len <= 10 ? len : reszek ? Math.max.apply(null, reszek.map(function (r) { return Array.from(r).length; })) : Math.ceil(len / 2);
+        /* Több szóból álló kártyánál (pl. „Családi fotó”) a szóköznél törik, így a leghosszabb szó számít. */
+        var szavai = word.indexOf(" ") > -1 ? word.split(" ") : null;
+        var sorban = len <= 10 ? len : reszek ? Math.max.apply(null, reszek.map(function (r) { return Array.from(r).length; }))
+          : szavai ? Math.max.apply(null, szavai.map(function (r) { return Array.from(r).length; })) : Math.ceil(len / 2);
         b.style.setProperty("--betuk", sorban);
         b.setAttribute("aria-pressed", selected.indexOf(word) > -1 ? "true" : "false");
         b.addEventListener("click", function () { toggle(word, b); });
@@ -342,6 +347,13 @@
   function updateButtons() {
     $("btn-submit").disabled = selected.length !== 4;
     $("btn-deselect").disabled = selected.length === 0;
+    /* A kijelölés sorszáma (1–4) a korongon, és jelzés a rácsnak, ha megvan a négy. A CSS ebből animál. */
+    Array.prototype.forEach.call(document.querySelectorAll("#grid .tile"), function (t) {
+      var i = selected.indexOf(t.dataset.word);
+      if (i > -1) t.dataset.n = i + 1; else delete t.dataset.n;
+    });
+    $("grid").classList.toggle("negy", selected.length === 4);
+    if (window.rszKotes) window.rszKotes();
   }
 
   /* ---------- játék ---------- */
@@ -350,10 +362,15 @@
     markStart();
     releaseToast();
     var idx = selected.indexOf(word);
-    if (idx > -1) selected.splice(idx, 1);
+    if (idx > -1) {
+      selected.splice(idx, 1); hang("vissza");
+      button.classList.remove("le"); void button.offsetWidth; button.classList.add("le");
+      setTimeout(function () { button.classList.remove("le"); }, 320);
+    }
     else {
-      if (selected.length >= 4) { toast("Egyszerre négy szót jelölhetsz ki."); return; }
+      if (selected.length >= 4) { hang("tele"); toast("Egyszerre négy szót jelölhetsz ki."); return; }
       selected.push(word);
+      hang("valaszt", selected.length);
     }
     button.setAttribute("aria-pressed", selected.indexOf(word) > -1 ? "true" : "false");
     updateButtons();
@@ -362,7 +379,7 @@
     if (selected.length !== 4 || state.status !== "playing") return;
     releaseToast();
     var key = selected.slice().sort().join("|");
-    if (state.guesses.indexOf(key) > -1) { toast("Ezt a négyest már kipróbáltad."); return; }
+    if (state.guesses.indexOf(key) > -1) { hang("mar-volt"); toast("Ezt a négyest már kipróbáltad."); return; }
     state.guesses.push(key);
     var hit = -1;
     puzzle.groups.forEach(function (g, i) {
@@ -371,6 +388,8 @@
     if (hit > -1) {
       state.solved.push(hit); selected = [];
       gameEvent("group_found", { level: puzzle.groups[hit].level, mistakes: state.mistakes });
+      hang("talalat", puzzle.groups[hit].level);
+      if (state.solved.length === puzzle.groups.length) setTimeout(function () { hang("gyozelem"); }, 650);
       if (state.solved.length === puzzle.groups.length) finish(true);
       save(); render(hit); toast("Megvan: " + puzzle.groups[hit].title);
       return;
@@ -385,6 +404,7 @@
       t.classList.remove("shake"); void t.offsetWidth; t.classList.add("shake");
     });
     if (state.mistakes >= MAX_MISTAKES) {
+      hang("vereseg");
       selected = []; finish(false); save();
       setTimeout(function () { render(-1); }, 350);
       toast("Elfogytak a tévedések.");
@@ -393,6 +413,7 @@
     save();
     var left = MAX_MISTAKES - state.mistakes;
     Array.prototype.forEach.call($("lives").querySelectorAll(".life"), function (l, i) { l.classList.toggle("used", i >= left); });
+    hang(near ? "majdnem" : "hiba");
     if (near) toast("Közel jársz: három szó egy csoportba tartozik.", true);
     else toast("Ez a négy szó nem tartozik össze.");
   }
@@ -698,8 +719,8 @@
   }
 
   $("btn-submit").addEventListener("click", submit);
-  $("btn-deselect").addEventListener("click", function () { releaseToast(); selected = []; render(-1); });
-  $("btn-shuffle").addEventListener("click", function () { releaseToast(); state.order = shuffle(state.order); save(); render(-1); });
+  $("btn-deselect").addEventListener("click", function () { releaseToast(); selected = []; hang("torles"); render(-1); });
+  $("btn-shuffle").addEventListener("click", function () { releaseToast(); state.order = shuffle(state.order); save(); hang("keveres"); render(-1); $("grid").classList.remove("kevert"); void $("grid").offsetWidth; $("grid").classList.add("kevert"); });
   /* A böngészőben már meglévő előzmény egyszeri felküldése, hogy a statisztika
      ne szakadjon meg. Csak a főoldalon fut, csak a statisztikába számító
      köröket küldi (az archívot nem), és semmit nem ír a rokonszavak-v1-be. */
