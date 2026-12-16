@@ -100,7 +100,7 @@ def head(title, desc, path, depth, extra=""):
     document.documentElement.dataset.theme = t;
   }})();
 </script>
-<link rel="preload" href="{base}assets/rubik.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{base}assets/rubik-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{asset('styles.css', base)}">
 <link rel="stylesheet" href="{asset('kocka.css', base)}">
 <script src="{asset('arculat.js', base)}" defer></script>

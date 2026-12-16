@@ -25,6 +25,7 @@
     var AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
     try { ctx = new AC(); } catch (e) { return null; }
+    window.__rszCtx = ctx; /* csak a /hangteszt/ oldal állapotkijelzőjének */
     fo = ctx.createGain();
     fo.gain.value = 0.55;
     var komp = ctx.createDynamicsCompressor();

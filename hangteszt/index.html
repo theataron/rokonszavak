@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hangteszt – Rokonszavak</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/kocka.css">
+<style>
+  /* Ideiglenes diagnosztikai oldal: nincs linkelve, nincs a sitemapban, a keresők nem indexelik. */
+  main{max-width:520px}
+  h1{font-weight:900;font-size:30px;margin:0 0 8px}
+  p{margin:0 0 14px}
+  .teszt{display:flex;flex-direction:column;gap:12px;margin:18px 0}
+  .teszt .btn{text-align:left;padding:14px 16px;font-size:17px}
+  .teszt .btn small{display:block;font-weight:500;font-size:14px;opacity:.75;margin-top:3px}
+  pre{white-space:pre-wrap;font:14px/1.4 ui-monospace,Menlo,monospace;background:var(--tile);padding:12px;border-radius:12px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Hangteszt</h1>
+  <p>Koppints sorban mindhárom gombra, hangosítsd fel a telefont, és írd meg, melyik szólt. Próbáld ki néma módban és néma mód nélkül is.</p>
+  <div class="teszt">
+    <button class="btn" type="button" id="t1">1. A játék mostani hangja<small>Ugyanaz a kattanás, ami a játékban szól</small></button>
+    <button class="btn" type="button" id="t2">2. Néma módban is szóló hang<small>Ugyanaz a kattanás, de „lejátszás” módban (megállíthatja a háttérzenét)</small></button>
+    <button class="btn" type="button" id="t3">3. Hangfájllal lejátszott hang<small>Egy rövid sípszó, hagyományos hanglejátszóval</small></button>
+  </div>
+  <pre id="info">Állapot: még nem szólt semmi.</pre>
+</main>
+<script src="../assets/hang.js"></script>
+<script>
+(function () {
+  var info = document.getElementById("info");
+  function allapot(mit) {
+    var c = window.__rszCtx;
+    info.textContent = [
+      "Utolsó gomb: " + mit,
+      "Hangkezelés (AudioContext): " + (c ? c.state : "nincs"),
+      "navigator.audioSession: " + (navigator.audioSession ? navigator.audioSession.type : "nincs ilyen"),
+      "Böngésző: " + navigator.userAgent
+    ].join("\n");
+  }
+  document.getElementById("t1").addEventListener("click", function () {
+    window.rszHang("valaszt", 1);
+    setTimeout(function () { allapot("1. játék hangja"); }, 150);
+  });
+  document.getElementById("t2").addEventListener("click", function () {
+    try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
+    window.rszHang("valaszt", 1);
+    setTimeout(function () { window.rszHang("talalat", 2); }, 250);
+    setTimeout(function () { allapot("2. néma módban is"); }, 150);
+  });
+  document.getElementById("t3").addEventListener("click", function () {
+    /* rövid, 0,25 mp-es 880 Hz-es sípszó WAV-ként, a böngészőben előállítva */
+    var sr = 22050, n = Math.floor(sr * 0.25), buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+    function s(o, t) { for (var i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); }
+    s(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); s(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true);
+    v.setUint16(22, 1, true); v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+    s(36, "data"); v.setUint32(40, n * 2, true);
+    for (var i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.sin(2 * Math.PI * 880 * i / sr) * 12000 * Math.min(1, (n - i) / 800), true);
+    var a = new Audio(URL.createObjectURL(new Blob([buf], { type: "audio/wav" })));
+    a.play().then(function () { allapot("3. hangfájl: elindult"); }, function (e) { allapot("3. hangfájl: HIBA – " + e.name); });
+  });
+})();
+</script>
+</body>
+</html>

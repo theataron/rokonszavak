@@ -1,6 +1,13 @@
-/* Rubik betűtípus a saját oldalról (assets/rubik.woff2: latin + magyar ékezetek, 400–900-as vastagság).
-   Nem a Google-tól töltjük: így minden böngészőben ugyanúgy jelenik meg, és nem megy ki adat a Google-hoz. */
-@font-face{font-family:"Rubik";src:url("rubik.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+/* Rubik betűtípus a saját oldalról (assets/rubik-400…900.woff2: latin + magyar ékezetek).
+   Vastagságonként külön, NEM változó betűfájl: az iPhone-os Chrome a változó fájlból csak a vékony
+   alapvastagságot mutatta. Nem a Google-tól töltjük, így nem megy ki adat a Google-hoz.
+   A böngésző csak azt a vastagságot tölti le, amelyik ténylegesen szerepel az oldalon. */
+@font-face{font-family:"Rubik";src:url("rubik-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Rubik";src:url("rubik-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Rubik";src:url("rubik-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Rubik";src:url("rubik-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Rubik";src:url("rubik-800.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:"Rubik";src:url("rubik-900.woff2") format("woff2");font-weight:900;font-style:normal;font-display:swap}
 
 /* ===== ARCULAT: KOCKA =====
    Rubik-kocka (magyar találmány): fekete kockatest, fényes matricák. A kijelölt szavak a négy

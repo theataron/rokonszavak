@@ -42,7 +42,8 @@ plain Hungarian or English, and never leave the site in a broken state.
   in the grooves between stickers, never over a word. Solved groups: radius 16px.
   Font size by word length via `data-meret`. Font: Rubik.
 - Lives: four small stickers in the four level colours.
-- Font: Rubik, self-hosted as `assets/rubik.woff2` (no Google Fonts).
+- Font: Rubik, self-hosted as static files `assets/rubik-400…900.woff2`, one per
+  weight (no Google Fonts; iPhone Chrome ignored the weights of a variable font).
 - Background: "Szálak", four metro-map lines in the level colours, no station
   circles. The home title has no underlines.
 - Sound: plastic clicks only, no melody. Select and unselect share the same
