@@ -855,5 +855,15 @@ window.FELADVANYOK = [
       { "level": 3, "title": "Szerencsét hoz a néphit szerint", "words": ["Patkó", "Kéményseprő", "Katica", "Malac"] },
       { "level": 4, "title": "A Szerencsejáték Zrt. játékai", "words": ["Joker", "Luxor", "Kenó", "Puttó"] }
     ]
+  },
+  {
+    "id": "rsz-086",
+    "start": "2026-12-17",
+    "groups": [
+      { "level": 1, "title": "Hagyományos gyerekjátékok", "words": ["Ipiapacs", "Méta", "Gumizás", "Gombfoci"], "note": "A méta ütős-futós labdajáték, az ipiapacs a bújócska egyik változata" },
+      { "level": 2, "title": "Az úttesten található", "words": ["Zebra", "Fekvőrendőr", "Padka", "Kátyú"], "note": "A fekvőrendőr sebességcsökkentő küszöb, a padka az úttest széle" },
+      { "level": 3, "title": "Golyó van benne", "words": ["Spray", "Flipper", "Csapágy", "Lottógép"], "note": "A festékszórós flakonban keverőgolyó csörög" },
+      { "level": 4, "title": "A körhöz kapcsolódó mértani fogalmak", "words": ["Körgyűrű", "Szelő", "Érintő", "Húr"], "note": "A húr a kör két pontját összekötő szakasz, a szelő ugyanez egyenesként" }
+    ]
   }
 ];
