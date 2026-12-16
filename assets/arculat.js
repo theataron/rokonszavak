@@ -129,7 +129,7 @@
 
   /* ---------- 2. háttér ---------- */
   function hatterSvg(W, H) {
-    return el("svg", { "class": "hatter-reteg", "aria-hidden": "true", width: W, height: H, viewBox: "0 0 " + W + " " + H });
+    return el("svg", { "class": "hatter-reteg", "aria-hidden": "true", viewBox: "0 0 " + W + " " + H, preserveAspectRatio: "xMidYMid slice" });
   }
   /* Szálak: a kijelölés szálai nagyban, metrótérkép-szerűen futnak át a lapon */
   function szalak(W, H) {
@@ -163,7 +163,7 @@
   var kesz = "";
   function hatter(eroltet) {
     var tipus = document.documentElement.dataset.hatter || "";
-    var W = window.innerWidth, H = Math.max(window.innerHeight, 700), jel = tipus + W;
+    var W = document.documentElement.clientWidth || window.innerWidth, H = Math.max(window.innerHeight, 700), jel = tipus + W;
     if (!eroltet && jel === kesz) return;
     kesz = jel;
     var regi = document.querySelector(".hatter-reteg"); if (regi) regi.remove();

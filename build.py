@@ -68,12 +68,6 @@ ICONS = """<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)">"""
 
 
-# A főoldal címe mondatelemző aláhúzással, ahogy az iskolában: jelző hullámos,
-# alany egyenes, állítmány dupla (színük a négy szintszín, lásd kocka.css)
-CIM_ELEMZETT = ('<span class="ny ny-jelzo ny-1">Melyik</span> <span class="ny ny-jelzo ny-2">négy</span> '
-                '<span class="ny ny-alany">szó</span> <span class="ny ny-allitmany">illik össze</span>?')
-
-
 def head(title, desc, path, depth, extra=""):
     base = "../" * depth if depth else ""
     return f"""<!DOCTYPE html>
@@ -106,9 +100,7 @@ def head(title, desc, path, depth, extra=""):
     document.documentElement.dataset.theme = t;
   }})();
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" href="{base}assets/rubik.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{asset('styles.css', base)}">
 <link rel="stylesheet" href="{asset('kocka.css', base)}">
 <script src="{asset('arculat.js', base)}" defer></script>
@@ -347,7 +339,7 @@ def build_index():
                  "Napi szójáték és ingyenes online rejtvény magyarul: minden nap 16 szó, négy rejtett csoport. "
                  "Találd meg, mi köti össze őket!", "/", 0, GYIK_JSONLD)
             + header("jatek", 0)
-            + "<main>\n" + (GAME % {"h1": CIM_ELEMZETT, "lead": lead})
+            + "<main>\n" + (GAME % {"h1": "Melyik négy szó illik össze?", "lead": lead})
             + "\n" + ISMERTETO + "</main>\n\n"
             + DIALOG + "\n" + footer(0) + "\n" + scripts(0, {"mode": "aktualis"}))
     write("index.html", html)

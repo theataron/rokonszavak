@@ -20,7 +20,8 @@
 
   /* Az AudioContext csak felhasználói érintés után indulhat (mobilon kötelező). */
   function hangkeszlet() {
-    if (ctx) { if (ctx.state === "suspended") ctx.resume(); return ctx; }
+    /* iPhone-on a hang „suspended” vagy „interrupted” lehet (pl. hívás, appváltás után): újraindítjuk */
+    if (ctx) { if (ctx.state !== "running") { try { ctx.resume(); } catch (e) {} } return ctx; }
     var AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
     try { ctx = new AC(); } catch (e) { return null; }
@@ -34,13 +35,23 @@
     for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     return ctx;
   }
+  /* Feloldás: iPhone-on csak érintés VÉGE (touchend) vagy kattintás számít felhasználói műveletnek,
+     a pointerdown nem. Ilyenkor indítjuk a hangot, és lejátszunk egy néma mintát (a régi iOS-eknek kell). */
   function felold() {
-    if (be) hangkeszlet();
-    window.removeEventListener("pointerdown", felold, true);
-    window.removeEventListener("keydown", felold, true);
+    if (!be) return;
+    var c = hangkeszlet();
+    if (!c) return;
+    try {
+      var b = c.createBuffer(1, 1, 22050), s = c.createBufferSource();
+      s.buffer = b; s.connect(c.destination); s.start(0);
+    } catch (e) {}
+    if (c.state === "running") {
+      ["touchend", "click", "keydown"].forEach(function (ev) { window.removeEventListener(ev, felold, true); });
+    }
   }
-  window.addEventListener("pointerdown", felold, true);
-  window.addEventListener("keydown", felold, true);
+  ["touchend", "click", "keydown"].forEach(function (ev) { window.addEventListener(ev, felold, true); });
+  /* visszatéréskor (másik appból) újra élesztjük */
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && ctx && ctx.state !== "running") { try { ctx.resume(); } catch (e) {} } });
 
   function T(ido) { return ctx.currentTime + (ido || 0); }
   function burok(g, t, v, fel, le) {

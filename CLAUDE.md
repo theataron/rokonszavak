@@ -42,9 +42,9 @@ plain Hungarian or English, and never leave the site in a broken state.
   in the grooves between stickers, never over a word. Solved groups: radius 16px.
   Font size by word length via `data-meret`. Font: Rubik.
 - Lives: four small stickers in the four level colours.
-- Home title is underlined like Hungarian school sentence parsing (jelző wavy,
-  alany single, állítmány double). Background: "Szálak", four metro-map lines
-  in the level colours, no station circles.
+- Font: Rubik, self-hosted as `assets/rubik.woff2` (no Google Fonts).
+- Background: "Szálak", four metro-map lines in the level colours, no station
+  circles. The home title has no underlines.
 - Sound: plastic clicks only, no melody. Select and unselect share the same
   double click; a solved group is a ratchet plus a clack; only the win plays a
   tune (cimbalom fanfare).
