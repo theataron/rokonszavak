@@ -865,5 +865,15 @@ window.FELADVANYOK = [
       { "level": 3, "title": "Golyó van benne", "words": ["Spray", "Flipper", "Csapágy", "Lottógép"], "note": "A festékszórós flakonban keverőgolyó csörög" },
       { "level": 4, "title": "A körhöz kapcsolódó mértani fogalmak", "words": ["Körgyűrű", "Szelő", "Érintő", "Húr"], "note": "A húr a kör két pontját összekötő szakasz, a szelő ugyanez egyenesként" }
     ]
+  },
+  {
+    "id": "rsz-087",
+    "start": "2026-12-18",
+    "groups": [
+      { "level": 1, "title": "Tornagyakorlatok", "words": ["Bukfenc", "Spárga", "Szaltó", "Kézenállás"] },
+      { "level": 2, "title": "Úszik a vízen", "words": ["Habkő", "Parafa", "Jéghegy", "Gumikacsa"], "note": "A habkő vulkáni kőzet, annyi benne a légbuborék, hogy fennmarad a vízen" },
+      { "level": 3, "title": "Pszichológiai hatások nevei", "words": ["Placebo", "Halo", "IKEA", "Bumeráng"], "note": "IKEA-hatás: jobban becsüljük, amit magunk raktunk össze; bumeránghatás: a meggyőzés épp az ellenkező véleményt erősíti" },
+      { "level": 4, "title": "Szóelemek a nyelvtanban", "words": ["Tő", "Képző", "Jel", "Rag"], "note": "Pl. kert + ész + ek + et: tő, képző, jel, rag" }
+    ]
   }
 ];
