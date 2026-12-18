@@ -875,5 +875,15 @@ window.FELADVANYOK = [
       { "level": 3, "title": "Pszichológiai hatások nevei", "words": ["Placebo", "Halo", "IKEA", "Bumeráng"], "note": "IKEA-hatás: jobban becsüljük, amit magunk raktunk össze; bumeránghatás: a meggyőzés épp az ellenkező véleményt erősíti" },
       { "level": 4, "title": "Szóelemek a nyelvtanban", "words": ["Tő", "Képző", "Jel", "Rag"], "note": "Pl. kert + ész + ek + et: tő, képző, jel, rag" }
     ]
+  },
+  {
+    "id": "rsz-088",
+    "start": "2026-12-19",
+    "groups": [
+      { "level": 1, "title": "Ékszerek", "words": ["Bross", "Medál", "Karkötő", "Diadém"], "note": "A diadém fejre tett ékes pánt" },
+      { "level": 2, "title": "Csavarmenete van", "words": ["Izzó", "Satu", "Kotyogós", "Kupak"], "note": "Kotyogós = kotyogós kávéfőző" },
+      { "level": 3, "title": "Kakukktojások: nem az, aminek a neve vagy a hírneve alapján hinnénk", "words": ["Plútó", "Fekete doboz", "Rút kiskacsa", "Panamakalap"], "note": "A Plútó törpebolygó, a fekete doboz narancssárga, a rút kiskacsa hattyú, a panamakalap Ecuadorban készül" },
+      { "level": 4, "title": "Zenei formák", "words": ["Rondó", "Fúga", "Szvit", "Kánon"] }
+    ]
   }
 ];
