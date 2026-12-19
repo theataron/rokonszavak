@@ -885,5 +885,15 @@ window.FELADVANYOK = [
       { "level": 3, "title": "Kakukktojások: nem az, aminek a neve vagy a hírneve alapján hinnénk", "words": ["Plútó", "Fekete doboz", "Rút kiskacsa", "Panamakalap"], "note": "A Plútó törpebolygó, a fekete doboz narancssárga, a rút kiskacsa hattyú, a panamakalap Ecuadorban készül" },
       { "level": 4, "title": "Zenei formák", "words": ["Rondó", "Fúga", "Szvit", "Kánon"] }
     ]
+  },
+  {
+    "id": "rsz-089",
+    "start": "2026-12-20",
+    "groups": [
+      { "level": 1, "title": "A karácsonyi vásáron kapható", "words": ["Forralt bor", "Lángos", "Kürtős", "Sült gesztenye"] },
+      { "level": 2, "title": "Az adventi koszorú gyertyáinak jelentése", "words": ["Hit", "Remény", "Öröm", "Szeretet"], "note": "A meggyújtás sorrendjében: hit, remény, öröm, szeretet" },
+      { "level": 3, "title": "Olyan növények, amik télen is zöldek maradnak", "words": ["Tiszafa", "Puszpáng", "Magyal", "Fagyöngy"] },
+      { "level": 4, "title": "Női keresztnevek", "words": ["Hajnal", "Szende", "Kincső", "Boglárka"] }
+    ]
   }
 ];
