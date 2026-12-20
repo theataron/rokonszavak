@@ -157,3 +157,37 @@ h1,h2,h3{letter-spacing:-.02em}
 /* ahol nincs játéktábla, a háttérvonalak ne zavarják az olvasást */
 body:not(:has(#grid)) .hatter-reteg{opacity:.22}
 @media (max-width:600px){body:not(:has(#grid)) .hatter-reteg{display:none}}
+
+/* ---------- megosztás ablak ---------- */
+dialog.megosztas{max-width:440px}
+.megosztas-gombok{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:16px 0 0}
+.megoszt-gomb{display:flex;align-items:center;gap:9px;min-height:48px;padding:7px 10px;border:2.5px solid #141414;border-radius:14px;
+  background:#fff;color:#141414;font:inherit;font-weight:700;font-size:15px;line-height:1.15;text-align:left;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 #141414;min-width:0;overflow-wrap:anywhere}
+.megoszt-gomb:hover{background:#F2F2EE}
+.megoszt-gomb:active{transform:translateY(3px);box-shadow:0 1px 0 #141414}
+.megoszt-ikon{flex:none;width:26px;height:26px}
+.megosztas-cimke{font-size:14px;font-weight:700;margin:20px 0 6px}
+.megosztas-szoveg{margin:0;padding:11px 13px;background:var(--tile);border:1px solid var(--edge);border-radius:12px;
+  font:inherit;font-size:14px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+.megosztas .modal-actions{margin-top:12px}
+.megosztas .modal-actions .btn{flex:1}
+@media (max-width:379px){.megoszt-gomb{flex-direction:column;justify-content:center;gap:5px;padding:8px 6px;font-size:14px;text-align:center;overflow-wrap:normal}.megoszt-ikon{width:26px;height:26px}}
+:root[data-theme="dark"] .megoszt-gomb{background:var(--paper);color:var(--text);border-color:#46484F;box-shadow:0 4px 0 #000}
+:root[data-theme="dark"] .megoszt-gomb:hover{background:var(--tile-hover)}
+
+/* ---------- „Még egy kör?” – ajánló az archívumból ---------- */
+.tovabb{margin:22px auto 0;max-width:340px;padding:14px 16px 12px;border:2.5px solid #141414;border-radius:18px;background:var(--paper);box-shadow:0 5px 0 #141414}
+.end .tovabb p{margin:0}
+.tovabb-cim{font-weight:800;font-size:17px!important}
+.tovabb .btn{margin:10px 0 0;min-width:200px}
+.tovabb-alatt{margin-top:10px!important;font-size:14px!important}
+.tovabb-alatt a{color:var(--text-soft);font-weight:600}
+.modal-tovabb{display:block;margin:16px 0 0;padding:12px 14px;border-radius:14px;text-decoration:none;color:#141414;
+  background:linear-gradient(150deg,rgba(255,255,255,.45),rgba(255,255,255,0) 45%),var(--szint-1);box-shadow:inset 0 -4px 0 rgba(0,0,0,.16)}
+.modal-tovabb:hover{filter:brightness(1.04)}
+.modal-tovabb-cim{display:block;font-weight:900;font-size:17px}
+.modal-tovabb-szoveg{display:block;font-size:15px;font-weight:600}
+:root[data-theme="dark"] .tovabb{border-color:#46484F;box-shadow:0 5px 0 #000}
+
+/* aznapi eredmény: nyerési arány + két sorozat */
+.stats.harom{grid-template-columns:repeat(3,1fr);margin:16px 0 18px}

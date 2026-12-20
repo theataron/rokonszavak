@@ -84,13 +84,13 @@ def head(title, desc, path, depth, extra=""):
 <meta property="og:url" content="{SITE}{path}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
-<meta property="og:image" content="{SITE}/og-kep.png">
+<meta property="og:image" content="{SITE}/og-kep.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
-<meta name="twitter:image" content="{SITE}/og-kep.png">
+<meta name="twitter:image" content="{SITE}/og-kep.png?v=2">
 {ICONS}
 <script>
   (function () {{
@@ -174,6 +174,11 @@ GAME = """  <section class="game" aria-labelledby="game-title">
       <p id="end-text"></p>
       <button class="btn btn-primary" id="btn-result" type="button">Eredmény megtekintése</button>
       <a class="btn" id="btn-archive" href="/archivum/" hidden>Irány az archívum</a>
+      <div class="tovabb" id="tovabb" hidden>
+        <p class="tovabb-cim">Kevés volt? Játssz egy korábbit!</p>
+        <a class="btn" id="tovabb-gomb" href="/archivum/"></a>
+        <p class="tovabb-alatt"><a id="tovabb-osszes" href="/archivum/">Archívum</a></p>
+      </div>
     </div>
 
     <p class="next-info" id="next-info"></p>
@@ -201,6 +206,27 @@ DIALOG = """<dialog id="dialog" aria-labelledby="modal-title">
       <button class="btn" id="btn-close-2" type="button">Bezárás</button>
     </div>
     <p class="modal-toast" id="modal-toast" aria-live="polite"></p>
+    <a class="modal-tovabb" id="modal-tovabb" href="/archivum/" hidden>
+      <span class="modal-tovabb-cim">Még egy kör?</span>
+      <span class="modal-tovabb-szoveg" id="modal-tovabb-szoveg"></span>
+    </a>
+  </div>
+</dialog>
+
+<dialog id="dialog-megosztas" class="megosztas" aria-labelledby="megosztas-cim">
+  <button class="icon-btn modal-close" id="megosztas-bezar" type="button" aria-label="Bezárás">
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+  </button>
+  <div class="modal-body">
+    <h2 class="modal-title" id="megosztas-cim">Megosztás</h2>
+    <p class="modal-sub">Válaszd ki, hova küldöd, vagy másold ki a szöveget.</p>
+    <div class="megosztas-gombok" id="megosztas-gombok"></div>
+    <p class="megosztas-cimke">Ezt a szöveget másolod ki:</p>
+    <pre class="megosztas-szoveg" id="megosztas-szoveg"></pre>
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="btn-masolas" type="button">Szöveg másolása</button>
+    </div>
+    <p class="modal-toast" id="megosztas-toast" aria-live="polite"></p>
   </div>
 </dialog>
 """

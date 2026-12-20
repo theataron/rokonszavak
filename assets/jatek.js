@@ -342,6 +342,7 @@
         ? (state.mistakes === 0 ? "Megfejtetted, hiba nélkül!" : "Megfejtetted, " + state.mistakes + " tévedéssel.")
         : "Most nem jött össze. Fent látod a megoldást.";
     }
+    tovabbFrissit();
     updateButtons();
   }
   function updateButtons() {
@@ -572,8 +573,10 @@
     $("modal-szakasz").hidden = false;
     $("modal-osszevetes").innerHTML = osszevetesHtml();
     var s = store.stats;
-    $("modal-stats").className = "stats ketto";
+    var arany = s.played ? Math.round((s.wins / s.played) * 100) : 0;
+    $("modal-stats").className = "stats harom";
     $("modal-stats").innerHTML =
+      '<div><div class="stat-num">' + arany + '%</div><div class="stat-label">Nyerési arány</div></div>' +
       '<div><div class="stat-num">' + s.streak + '</div><div class="stat-label">Sorozat</div></div>' +
       '<div><div class="stat-num">' + s.best + '</div><div class="stat-label">Legjobb sorozat</div></div>';
     $("modal-globalis").hidden = true;
@@ -640,15 +643,27 @@
     nezet = !!asResult;
     if (nezet) maiKer(); else atlagKer();
     rajzol();
+    tovabbFrissit();
     $("modal-toast").textContent = "";
     var dlg = $("dialog");
     if (!dlg.open) dlg.showModal();
   }
 
-  /* Megosztható szöveg. A dátum a feladványé (start), nem a mai nap, így mindenki ugyanazt osztja meg.
-     A link legyen a legutolsó, különben egyes üzenetküldők nem mutatnak előnézetet.
-     Az utm_ paraméterekből látszik a GA4-ben, hogy a látogató megosztott linkről jött. */
-  function shareText() {
+  /* ---------- megosztás ----------
+     Az „Eredmény megosztása” gomb egy saját ablakot nyit: közösségi oldalak, üzenetküldők,
+     e-mail, a telefon saját megosztója (ha van), és a kimásolható szöveg, ami előre látszik.
+     A szövegben a dátum a feladványé (start), nem a mai nap, így mindenki ugyanazt osztja meg.
+     A link a legutolsó sor, különben egyes üzenetküldők nem mutatnak előnézetet.
+     Az utm_source csatornánként más (whatsapp, facebook…), így a GA4-ben látszik, honnan jöttek.
+     Archív feladványnál a link magára a feladványra mutat. */
+  var ERINTOS = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+  /* forras nélkül tiszta link (a kimásolt szövegbe, amit a játékos lát is) */
+  function megosztasLink(forras) {
+    var ut = archive ? "rokonszavak.hu/feladvany/" + puzzle.id + "/" : "rokonszavak.hu";
+    if (!forras) return ut;
+    return (archive ? ut : ut + "/") + "?utm_source=" + forras + "&utm_medium=social";
+  }
+  function shareLines() {
     var d = parseDate(puzzle.start);
     var result = state.status !== "won" ? "Ez most nem sikerült"
       : state.mistakes === 0 ? "Hibátlanul megoldva ✨" : "Megoldva " + state.mistakes + " hibával";
@@ -656,23 +671,156 @@
       "Rokonszavak – " + d.getFullYear() + ". " + formatDay(d),
       result,
       "",
-      "Magyar szójáték: 16 szó, 4 rejtett csoport – öt perc agytorna.",
-      "Megoldod te is? rokonszavak.hu/?utm_source=share&utm_medium=social"
-    ].join("\n");
+      "Magyar szójáték: 16 szó, 4 rejtett csoport – öt perc agytorna."
+    ];
+  }
+  function shareText(forras) {
+    return shareLines().concat("Megoldod te is? " + megosztasLink(forras)).join("\n");
+  }
+  var E = encodeURIComponent;
+  /* Az alkalmazások ikonjai: Simple Icons (simpleicons.org, CC0 licenc), a márkák hivatalos jeleinek
+     egyszínű változata. Az e-mail és az „Egyéb” saját, általános ikon. */
+  var IKON = {"messenger": "M12 0C5.24 0 0 4.952 0 11.64c0 3.499 1.434 6.521 3.769 8.61a.96.96 0 0 1 .323.683l.065 2.135a.96.96 0 0 0 1.347.85l2.381-1.053a.96.96 0 0 1 .641-.046A13 13 0 0 0 12 23.28c6.76 0 12-4.952 12-11.64S18.76 0 12 0m6.806 7.44c.522-.03.971.567.63 1.094l-4.178 6.457a.707.707 0 0 1-.977.208l-3.87-2.504a.44.44 0 0 0-.49.007l-4.363 3.01c-.637.438-1.415-.317-.995-.966l4.179-6.457a.706.706 0 0 1 .977-.21l3.87 2.505c.15.097.344.094.491-.007l4.362-3.008a.7.7 0 0 1 .364-.13", "whatsapp": "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z", "viber": "M11.4 0C9.473.028 5.333.344 3.02 2.467 1.302 4.187.696 6.7.633 9.817.57 12.933.488 18.776 6.12 20.36h.003l-.004 2.416s-.037.977.61 1.177c.777.242 1.234-.5 1.98-1.302.407-.44.972-1.084 1.397-1.58 3.85.326 6.812-.416 7.15-.525.776-.252 5.176-.816 5.892-6.657.74-6.02-.36-9.83-2.34-11.546-.596-.55-3.006-2.3-8.375-2.323 0 0-.395-.025-1.037-.017zm.058 1.693c.545-.004.88.017.88.017 4.542.02 6.717 1.388 7.222 1.846 1.675 1.435 2.53 4.868 1.906 9.897v.002c-.604 4.878-4.174 5.184-4.832 5.395-.28.09-2.882.737-6.153.524 0 0-2.436 2.94-3.197 3.704-.12.12-.26.167-.352.144-.13-.033-.166-.188-.165-.414l.02-4.018c-4.762-1.32-4.485-6.292-4.43-8.895.054-2.604.543-4.738 1.996-6.173 1.96-1.773 5.474-2.018 7.11-2.03zm.38 2.602c-.167 0-.303.135-.304.302 0 .167.133.303.3.305 1.624.01 2.946.537 4.028 1.592 1.073 1.046 1.62 2.468 1.633 4.334.002.167.14.3.307.3.166-.002.3-.138.3-.304-.014-1.984-.618-3.596-1.816-4.764-1.19-1.16-2.692-1.753-4.447-1.765zm-3.96.695c-.19-.032-.4.005-.616.117l-.01.002c-.43.247-.816.562-1.146.932-.002.004-.006.004-.008.008-.267.323-.42.638-.46.948-.008.046-.01.093-.007.14 0 .136.022.27.065.4l.013.01c.135.48.473 1.276 1.205 2.604.42.768.903 1.5 1.446 2.186.27.344.56.673.87.984l.132.132c.31.308.64.6.984.87.686.543 1.418 1.027 2.186 1.447 1.328.733 2.126 1.07 2.604 1.206l.01.014c.13.042.265.064.402.063.046.002.092 0 .138-.008.31-.036.627-.19.948-.46.004 0 .003-.002.008-.005.37-.33.683-.72.93-1.148l.003-.01c.225-.432.15-.842-.18-1.12-.004 0-.698-.58-1.037-.83-.36-.255-.73-.492-1.113-.71-.51-.285-1.032-.106-1.248.174l-.447.564c-.23.283-.657.246-.657.246-3.12-.796-3.955-3.955-3.955-3.955s-.037-.426.248-.656l.563-.448c.277-.215.456-.737.17-1.248-.217-.383-.454-.756-.71-1.115-.25-.34-.826-1.033-.83-1.035-.137-.165-.31-.265-.502-.297zm4.49.88c-.158.002-.29.124-.3.282-.01.167.115.312.282.324 1.16.085 2.017.466 2.645 1.15.63.688.93 1.524.906 2.57-.002.168.13.306.3.31.166.003.305-.13.31-.297.025-1.175-.334-2.193-1.067-2.994-.74-.81-1.777-1.253-3.05-1.346h-.024zm.463 1.63c-.16.002-.29.127-.3.287-.008.167.12.31.288.32.523.028.875.175 1.113.422.24.245.388.62.416 1.164.01.167.15.295.318.287.167-.008.295-.15.287-.317-.03-.644-.215-1.178-.58-1.557-.367-.378-.893-.574-1.52-.607h-.018z", "facebook": "M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z", "x": "M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z", "telegram": "M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"};
+  function ikonSvg(nev, szin) {
+    if (nev === "email") return '<svg class="megoszt-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 7 8.5-7" stroke-linecap="round"/></svg>';
+    if (nev === "egyeb") return '<svg class="megoszt-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5.5" r="2.8"/><circle cx="6" cy="12" r="2.8"/><circle cx="18" cy="18.5" r="2.8"/><path d="M8.5 10.7l7-3.9M8.5 13.3l7 3.9"/></svg>';
+    return '<svg class="megoszt-ikon" viewBox="0 0 24 24" fill="' + szin + '" aria-hidden="true"><path d="' + IKON[nev] + '"/></svg>';
+  }
+  /* [azonosító, felirat, ikon színe, link készítője, csak telefonon (alkalmazást nyit)] */
+  var CSATORNAK = [
+    ["messenger", "Messenger", "#0866FF", function () { return "fb-messenger://share/?link=" + E("https://" + megosztasLink("messenger")); }, true],
+    ["whatsapp", "WhatsApp", "#25D366", function () { return "https://wa.me/?text=" + E(shareText("whatsapp")); }],
+    ["viber", "Viber", "#7360F2", function () { return "viber://forward?text=" + E(shareText("viber")); }, true],
+    ["facebook", "Facebook", "#0866FF", function () { return "https://www.facebook.com/sharer/sharer.php?u=" + E("https://" + megosztasLink("facebook")); }],
+    ["x", "X (Twitter)", "currentColor", function () { return "https://x.com/intent/post?text=" + E(shareText("x")); }],
+    ["telegram", "Telegram", "#26A5E4", function () {
+      return "https://t.me/share/url?url=" + E("https://" + megosztasLink("telegram")) + "&text=" + E(shareLines().join("\n") + "\nMegoldod te is?");
+    }],
+    ["email", "E-mail", "", function () {
+      return "mailto:?subject=" + E("Rokonszavak – megoldod te is?") + "&body=" + E(shareText("email"));
+    }]
+  ];
+  /* Ha az alkalmazás nincs telepítve, a telefon csendben nem csinál semmit. Ilyenkor
+     (ha másfél másodperc múlva is itt vagyunk) szólunk, hogy másolja ki a szöveget. */
+  function appFigyel(nev) {
+    var elment = false;
+    var jel = function () { elment = true; };
+    window.addEventListener("blur", jel, { once: true });
+    document.addEventListener("visibilitychange", jel, { once: true });
+    setTimeout(function () {
+      window.removeEventListener("blur", jel);
+      document.removeEventListener("visibilitychange", jel);
+      if (!elment && !document.hidden) {
+        $("megosztas-toast").textContent = "Nem nyílt meg a " + nev + "? Lehet, hogy nincs telepítve. Másold ki lent a szöveget, és illeszd be, ahova szeretnéd.";
+      }
+    }, 1600);
+  }
+  function megosztasRajzol() {
+    var box = $("megosztas-gombok");
+    box.innerHTML = "";
+    CSATORNAK.forEach(function (c) {
+      if (c[4] && !ERINTOS) return;
+      var a = document.createElement("a");
+      a.className = "megoszt-gomb"; a.href = c[3]();
+      if (/^https:/.test(a.href)) { a.target = "_blank"; a.rel = "noopener"; }
+      a.innerHTML = ikonSvg(c[0], c[2]) + "<span>" + esc(c[1]) + "</span>";
+      a.addEventListener("click", function () {
+        megosztasMert(c[0]);
+        $("megosztas-toast").textContent = "";
+        /* A Facebook és a Messenger csak a linket viszi át, a szöveget nem engedik előre kitölteni:
+           ezért közben a vágólapra tesszük, egy beillesztéssel ott lehet a posztban/üzenetben. */
+        if (c[0] === "facebook" || c[0] === "messenger") vagolapra(function () {
+          $("megosztas-toast").textContent = c[0] === "facebook"
+            ? "Az eredményt kimásoltuk: illeszd be a poszt szövegébe."
+            : "Az eredményt kimásoltuk: illeszd be az üzenetbe.";
+        });
+        if (c[4]) appFigyel(c[1]);
+      });
+      box.appendChild(a);
+    });
+    if (navigator.share) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "megoszt-gomb";
+      b.innerHTML = ikonSvg("egyeb") + "<span>Egyéb alkalmazás</span>";
+      b.addEventListener("click", function () {
+        megosztasMert("native");
+        navigator.share({ text: shareText("native") }).catch(function () {});
+      });
+      box.appendChild(b);
+    }
+    $("megosztas-szoveg").textContent = shareText();
+    $("megosztas-toast").textContent = "";
+    $("btn-masolas").textContent = "Szöveg másolása";
+  }
+  function megosztasMert(mod) {
+    track("share_result", { result: state.status === "won" ? "success" : "fail", method: mod });
   }
   function share() {
-    track("share_result", { result: state.status === "won" ? "success" : "fail" });
+    megosztasRajzol();
+    var dlg = $("dialog-megosztas");
+    if (dlg && dlg.showModal) { if (!dlg.open) dlg.showModal(); return; }
+    masol();
+  }
+  function vagolapra(kesz) {
     var text = shareText();
-    if (navigator.share) {
-      navigator.share({ text: text }).catch(function () {});
-      return;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(kesz, function () {});
+  }
+  function masol() {
+    megosztasMert("copy");
+    var text = shareText();
+    var done = function () {
+      if ($("megosztas-toast")) $("megosztas-toast").textContent = "Kimásoltuk! Most már beillesztheted bárhova.";
+      if ($("btn-masolas")) $("btn-masolas").textContent = "Kimásolva ✓";
+      if ($("modal-toast")) $("modal-toast").textContent = "Kimásoltuk az eredményt, beillesztheted bárhova.";
+    };
+    var regi = function () {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      ($("dialog-megosztas") && $("dialog-megosztas").open ? $("dialog-megosztas") : document.body).appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      ta.remove(); done();
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, regi); return; }
+    regi();
+  }
+
+  /* ---------- „Még egy kör?” – ajánló az archívumból ----------
+     A kör végén (a mai és az archív játéknál is) felajánl egy korábbi feladványt:
+     a legfrissebbet, amit a játékos még nem fejezett be. Ha mindet lejátszotta, nem jelenik meg. */
+  function befejezett(id) {
+    var p = store.progress[id], a = store.archivDone[id];
+    return !!a || !!(p && p.status !== "playing");
+  }
+  function ajanlott() {
+    var lista = PUZZLES.filter(function (p) { return p.start < today && p.id !== puzzle.id && !befejezett(p.id); });
+    return { kov: lista[lista.length - 1] || null, db: lista.length };
+  }
+  function ajanloFelirat(p) {
+    var d = parseDate(p.start);
+    return p.start === iso(addDays(parseDate(today), -1)) ? "Jöhet a tegnapi" : "Jöhet: " + formatDay(d);
+  }
+  function tovabbFrissit() {
+    var over = state.status !== "playing";
+    var a = (over && !testMode && !isPreview) ? ajanlott() : { kov: null, db: 0 };
+    var van = !!a.kov;
+    var link = van ? "/feladvany/" + a.kov.id + "/" : "/archivum/";
+    var tegnapi = van && a.kov.start === iso(addDays(parseDate(today), -1));
+    var szoveg = van ? (tegnapi ? "Játszd le a tegnapit is" : "Következő: " + formatDay(parseDate(a.kov.start))) : "";
+    if (a.db > 1) szoveg += " (még " + a.db + " vár rád)";
+    if ($("tovabb")) {
+      $("tovabb").hidden = !van;
+      if (van) {
+        $("tovabb-gomb").href = link;
+        $("tovabb-gomb").textContent = ajanloFelirat(a.kov);
+        $("tovabb-osszes").textContent = a.db > 1 ? "Mind a " + a.db + " lejátszatlan az archívumban" : "Az archívum";
+        if ($("btn-archive")) $("btn-archive").hidden = true;
+      }
     }
-    var done = function () { $("modal-toast").textContent = "Kimásoltuk az eredményt, beillesztheted bárhova."; };
-    if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, done); return; }
-    var ta = document.createElement("textarea");
-    ta.value = text; document.body.appendChild(ta); ta.select();
-    try { document.execCommand("copy"); } catch (e) {}
-    ta.remove(); done();
+    if ($("modal-tovabb")) {
+      $("modal-tovabb").hidden = !van;
+      if (van) { $("modal-tovabb").href = link; $("modal-tovabb-szoveg").textContent = szoveg + " →"; }
+    }
   }
 
   /* ---------- archív: újrajátszás vagy eredmény ---------- */
@@ -741,6 +889,11 @@
   $("btn-result").addEventListener("click", function () { openDialog(true); });
   if ($("btn-stats")) $("btn-stats").addEventListener("click", function () { openDialog(false); });
   $("btn-share").addEventListener("click", share);
+  if ($("btn-masolas")) {
+    $("btn-masolas").addEventListener("click", masol);
+    $("megosztas-bezar").addEventListener("click", function () { $("dialog-megosztas").close(); });
+    $("dialog-megosztas").addEventListener("click", function (e) { if (e.target === $("dialog-megosztas")) $("dialog-megosztas").close(); });
+  }
   $("btn-close").addEventListener("click", function () { $("dialog").close(); });
   $("btn-close-2").addEventListener("click", function () { $("dialog").close(); });
   $("dialog").addEventListener("click", function (e) { if (e.target === $("dialog")) $("dialog").close(); });

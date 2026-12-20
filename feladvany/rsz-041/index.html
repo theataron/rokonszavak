@@ -12,13 +12,13 @@
 <meta property="og:url" content="https://rokonszavak.hu/feladvany/rsz-041/">
 <meta property="og:title" content="Rokonszavak – 2026. november 2. (hétfő)">
 <meta property="og:description" content="Rokonszavak feladvány, 2026. november 2. (hétfő): játszd le, vagy nézd meg a megoldást.">
-<meta property="og:image" content="https://rokonszavak.hu/og-kep.png">
+<meta property="og:image" content="https://rokonszavak.hu/og-kep.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Rokonszavak – 2026. november 2. (hétfő)">
 <meta name="twitter:description" content="Rokonszavak feladvány, 2026. november 2. (hétfő): játszd le, vagy nézd meg a megoldást.">
-<meta name="twitter:image" content="https://rokonszavak.hu/og-kep.png">
+<meta name="twitter:image" content="https://rokonszavak.hu/og-kep.png?v=2">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png">
@@ -38,7 +38,7 @@
 </script>
 <link rel="preload" href="../../assets/rubik-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/styles.css?v=99b92efcf3">
-<link rel="stylesheet" href="../../assets/kocka.css?v=1d3760005e">
+<link rel="stylesheet" href="../../assets/kocka.css?v=47fe92fcd3">
 <script src="../../assets/arculat.js?v=9c2c2e6097" defer></script>
 <script src="../../assets/suti.js?v=97cf48eff2"></script>
 </head>
@@ -105,6 +105,11 @@
       <p id="end-text"></p>
       <button class="btn btn-primary" id="btn-result" type="button">Eredmény megtekintése</button>
       <a class="btn" id="btn-archive" href="/archivum/" hidden>Irány az archívum</a>
+      <div class="tovabb" id="tovabb" hidden>
+        <p class="tovabb-cim">Kevés volt? Játssz egy korábbit!</p>
+        <a class="btn" id="tovabb-gomb" href="/archivum/"></a>
+        <p class="tovabb-alatt"><a id="tovabb-osszes" href="/archivum/">Archívum</a></p>
+      </div>
     </div>
 
     <p class="next-info" id="next-info"></p>
@@ -142,6 +147,27 @@
       <button class="btn" id="btn-close-2" type="button">Bezárás</button>
     </div>
     <p class="modal-toast" id="modal-toast" aria-live="polite"></p>
+    <a class="modal-tovabb" id="modal-tovabb" href="/archivum/" hidden>
+      <span class="modal-tovabb-cim">Még egy kör?</span>
+      <span class="modal-tovabb-szoveg" id="modal-tovabb-szoveg"></span>
+    </a>
+  </div>
+</dialog>
+
+<dialog id="dialog-megosztas" class="megosztas" aria-labelledby="megosztas-cim">
+  <button class="icon-btn modal-close" id="megosztas-bezar" type="button" aria-label="Bezárás">
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+  </button>
+  <div class="modal-body">
+    <h2 class="modal-title" id="megosztas-cim">Megosztás</h2>
+    <p class="modal-sub">Válaszd ki, hova küldöd, vagy másold ki a szöveget.</p>
+    <div class="megosztas-gombok" id="megosztas-gombok"></div>
+    <p class="megosztas-cimke">Ezt a szöveget másolod ki:</p>
+    <pre class="megosztas-szoveg" id="megosztas-szoveg"></pre>
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="btn-masolas" type="button">Szöveg másolása</button>
+    </div>
+    <p class="modal-toast" id="megosztas-toast" aria-live="polite"></p>
   </div>
 </dialog>
 
@@ -183,7 +209,7 @@
 <script src="../../assets/feladvanyok.js?v=8d9521d08e"></script>
 <script src="../../assets/statisztika.js?v=76684f1794"></script>
 <script src="../../assets/hang.js?v=cb60218419"></script>
-<script src="../../assets/jatek.js?v=fd81334443"></script>
+<script src="../../assets/jatek.js?v=a4abacf5c6"></script>
 <script src="../../assets/tema.js?v=d59e07ff74"></script>
 </body>
 </html>
