@@ -895,5 +895,15 @@ window.FELADVANYOK = [
       { "level": 3, "title": "Olyan növények, amik télen is zöldek maradnak", "words": ["Tiszafa", "Puszpáng", "Magyal", "Fagyöngy"] },
       { "level": 4, "title": "Női keresztnevek", "words": ["Hajnal", "Szende", "Kincső", "Boglárka"] }
     ]
+  },
+  {
+    "id": "rsz-090",
+    "start": "2026-12-21",
+    "groups": [
+      { "level": 1, "title": "Báli táncok", "words": ["Keringő", "Polka", "Csárdás", "Palotás"] },
+      { "level": 2, "title": "Savas kémhatású", "words": ["Citrom", "Kóla", "Joghurt", "Paradicsom"] },
+      { "level": 3, "title": "Forintérmén látható vagy látható volt", "words": ["Kócsag", "Nőszirom", "Lánchíd", "Kikerics"], "note": "5 Ft: nagy kócsag, 20 Ft: magyar nőszirom, 200 Ft: Lánchíd, a megszűnt 2 Ft: magyar kikerics" },
+      { "level": 4, "title": "Rímfajták", "words": ["Páros", "Ölelkező", "Bokor", "Asszonánc"], "note": "Páros: aabb, ölelkező: abba, bokorrím: aaaa, asszonánc: csak a magánhangzók csengenek össze" }
+    ]
   }
 ];
