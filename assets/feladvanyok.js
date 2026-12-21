@@ -905,5 +905,15 @@ window.FELADVANYOK = [
       { "level": 3, "title": "Forintérmén látható vagy látható volt", "words": ["Kócsag", "Nőszirom", "Lánchíd", "Kikerics"], "note": "5 Ft: nagy kócsag, 20 Ft: magyar nőszirom, 200 Ft: Lánchíd, a megszűnt 2 Ft: magyar kikerics" },
       { "level": 4, "title": "Rímfajták", "words": ["Páros", "Ölelkező", "Bokor", "Asszonánc"], "note": "Páros: aabb, ölelkező: abba, bokorrím: aaaa, asszonánc: csak a magánhangzók csengenek össze" }
     ]
+  },
+  {
+    "id": "rsz-091",
+    "start": "2026-12-22",
+    "groups": [
+      { "level": 1, "title": "A kabát részei", "words": ["Gallér", "Hajtóka", "Ujj", "Kapucni"], "note": "A hajtóka a gallér alatti visszahajtott rész" },
+      { "level": 2, "title": "Kutyavezényszavak", "words": ["Ül", "Lábhoz", "Fekszik", "Marad"] },
+      { "level": 3, "title": "Mérgező növények", "words": ["Ricinus", "Leander", "Bürök", "Maszlag"], "note": "A bürök a foltos bürök, Szókratész mérge" },
+      { "level": 4, "title": "Oszloprendek az építészetben", "words": ["Dór", "Jón", "Toszkán", "Korinthoszi"], "note": "A dór, a jón és a korinthoszi görög, a toszkán római oszloprend" }
+    ]
   }
 ];
