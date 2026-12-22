@@ -915,5 +915,15 @@ window.FELADVANYOK = [
       { "level": 3, "title": "Mérgező növények", "words": ["Ricinus", "Leander", "Bürök", "Maszlag"], "note": "A bürök a foltos bürök, Szókratész mérge" },
       { "level": 4, "title": "Oszloprendek az építészetben", "words": ["Dór", "Jón", "Toszkán", "Korinthoszi"], "note": "A dór, a jón és a korinthoszi görög, a toszkán római oszloprend" }
     ]
+  },
+  {
+    "id": "rsz-092",
+    "start": "2026-12-23",
+    "groups": [
+      { "level": 1, "title": "Kifejezések a labdarúgásban", "words": ["Les", "Szöglet", "Bedobás", "Tizenegyes"] },
+      { "level": 2, "title": "A repülőtéren", "words": ["Kifutó", "Terminál", "Poggyász", "Beszállás"] },
+      { "level": 3, "title": "Fogaskerék van benne", "words": ["Kakukkos óra", "Kerékpár", "Kézi habverő", "Zenedoboz"] },
+      { "level": 4, "title": "Ókori filozófiai iskolák", "words": ["Akadémia", "Lükeion", "Sztoa", "Kert"], "note": "Platón Akadémiája, Arisztotelész Lükeionja, Zénón Sztoája, Epikurosz Kertje" }
+    ]
   }
 ];
