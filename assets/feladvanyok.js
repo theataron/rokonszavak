@@ -925,5 +925,15 @@ window.FELADVANYOK = [
       { "level": 3, "title": "Fogaskerék van benne", "words": ["Kakukkos óra", "Kerékpár", "Kézi habverő", "Zenedoboz"] },
       { "level": 4, "title": "Ókori filozófiai iskolák", "words": ["Akadémia", "Lükeion", "Sztoa", "Kert"], "note": "Platón Akadémiája, Arisztotelész Lükeionja, Zénón Sztoája, Epikurosz Kertje" }
     ]
+  },
+  {
+    "id": "rsz-093",
+    "start": "2026-12-24",
+    "groups": [
+      { "level": 1, "title": "Karácsonyi énekek", "words": ["Mennyből az angyal", "Csendes éj", "Fel nagy örömre", "Pásztorok, pásztorok"] },
+      { "level": 2, "title": "Karácsonyi filmek", "words": ["Igazából szerelem", "A Grincs", "Polar Expressz", "Reszkessetek, betörők!"] },
+      { "level": 3, "title": "Angyali karok", "words": ["Szeráf", "Kerub", "Trónus", "Arkangyal"], "note": "Az égi hierarchia kilenc kara közül négy" },
+      { "level": 4, "title": "Fenyőfajták", "words": ["Luc", "Duglász", "Jegenye", "Fekete"], "note": "Lucfenyő, duglászfenyő, jegenyefenyő, feketefenyő" }
+    ]
   }
 ];
