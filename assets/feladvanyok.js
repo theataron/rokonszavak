@@ -935,5 +935,15 @@ window.FELADVANYOK = [
       { "level": 3, "title": "Angyali karok", "words": ["Szeráf", "Kerub", "Trónus", "Arkangyal"], "note": "Az égi hierarchia kilenc kara közül négy" },
       { "level": 4, "title": "Fenyőfajták", "words": ["Luc", "Duglász", "Jegenye", "Fekete"], "note": "Lucfenyő, duglászfenyő, jegenyefenyő, feketefenyő" }
     ]
+  },
+  {
+    "id": "rsz-001",
+    "start": "2026-12-25",
+    "groups": [
+      { "level": 1, "title": "Karácsonyfára kerül", "words": ["Gömb", "Csillag", "Angyalhaj", "Égősor"] },
+      { "level": 2, "title": "Tárgyak a Reszkessetek, betörők!-ből", "words": ["Vasaló", "Tarantula", "Légpuska", "Festék"] },
+      { "level": 3, "title": "Hangszerek, amik mást is jelentenek", "words": ["Orgona", "Duda", "Dob", "Kürt"] },
+      { "level": 4, "title": "Amit fel lehet törni", "words": ["Dió", "Kód", "Jég", "Széf"] }
+    ]
   }
 ];
