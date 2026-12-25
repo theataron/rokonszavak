@@ -945,5 +945,15 @@ window.FELADVANYOK = [
       { "level": 3, "title": "Hangszerek, amik mást is jelentenek", "words": ["Orgona", "Duda", "Dob", "Kürt"] },
       { "level": 4, "title": "Amit fel lehet törni", "words": ["Dió", "Kód", "Jég", "Széf"] }
     ]
+  },
+  {
+    "id": "rsz-094",
+    "start": "2026-12-26",
+    "groups": [
+      { "level": 1, "title": "Szobanövények", "words": ["Fikusz", "Orchidea", "Anyósnyelv", "Kaktusz"] },
+      { "level": 2, "title": "Állat állítja elő, mégsem étel", "words": ["Méhviasz", "Gyöngy", "Agancs", "Gyapjú"] },
+      { "level": 3, "title": "Ókori római tisztségek", "words": ["Konzul", "Cenzor", "Diktátor", "Tribunus"] },
+      { "level": 4, "title": "Több szóból összevont szavak", "words": ["Motel", "Szmog", "Pixel", "Modem"], "note": "Motel: motor + hotel; szmog: smoke + fog; pixel: picture + element; modem: modulátor + demodulátor" }
+    ]
   }
 ];
