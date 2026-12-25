@@ -191,3 +191,6 @@ dialog.megosztas{max-width:440px}
 
 /* aznapi eredmény: nyerési arány + két sorozat */
 .stats.harom{grid-template-columns:repeat(3,1fr);margin:16px 0 18px}
+
+/* Újévi tűzijáték (rsz-100): a tábla fölött, kattintást nem fog meg */
+.tuzijatek{position:fixed;inset:0;width:100%;height:100%;z-index:50;pointer-events:none}

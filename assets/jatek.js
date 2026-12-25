@@ -283,6 +283,62 @@
       }
     });
   }
+  /* Újévi tűzijáték (rsz-100, 2027. jan. 1.): ha a játékos megfejti a feladványt, néhány
+     másodpercig tűzijáték pukkan a tábla fölött a négy szintszínnel. Csökkentett mozgásnál
+     elmarad. A rész csak ennél a feladványnál fut. */
+  var TUZIJATEK_ID = "rsz-100";
+  function tuzijatek() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var cv = document.createElement("canvas");
+    cv.className = "tuzijatek"; cv.setAttribute("aria-hidden", "true");
+    document.body.appendChild(cv);
+    var ctx = cv.getContext("2d");
+    if (!ctx) { cv.remove(); return; }
+    var dpr = Math.min(2, window.devicePixelRatio || 1), W = 0, H = 0;
+    function meret() { W = window.innerWidth; H = window.innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    meret(); window.addEventListener("resize", meret);
+    var sotet = document.documentElement.dataset.theme === "dark";
+    var SZINEK = ["#7DDE92", "#2EBFA5", "#2B76C6", "#4E4187"];
+    var raketak = [], szikrak = [], kilott = 0, OSSZES = 9, kezd = performance.now(), utolso = kezd;
+    function kilo() {
+      raketak.push({ x: W * (0.18 + Math.random() * 0.64), y: H, vx: (Math.random() - 0.5) * 60,
+        vy: -(H * 0.95 + Math.random() * H * 0.35), cel: H * (0.14 + Math.random() * 0.3),
+        szin: SZINEK[kilott % 4] });
+      kilott++;
+    }
+    function robban(r) {
+      var n = 46 + Math.floor(Math.random() * 18);
+      for (var i = 0; i < n; i++) {
+        var a = (i / n) * Math.PI * 2 + Math.random() * 0.2, v = 90 + Math.random() * 150;
+        szikrak.push({ x: r.x, y: r.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, elet: 1,
+          szin: sotet && Math.random() < 0.22 ? "#FFFFFF" : r.szin, m: 2.2 + Math.random() * 1.8 });
+      }
+    }
+    function lep(most) {
+      var dt = Math.min(0.05, (most - utolso) / 1000); utolso = most;
+      var t = most - kezd;
+      while (kilott < OSSZES && t > kilott * 420) kilo();
+      ctx.clearRect(0, 0, W, H);
+      raketak = raketak.filter(function (r) {
+        r.x += r.vx * dt; r.y += r.vy * dt; r.vy += 260 * dt;
+        ctx.fillStyle = r.szin; ctx.beginPath(); ctx.arc(r.x, r.y, 3, 0, 7); ctx.fill();
+        if (r.y <= r.cel || r.vy >= 0) { robban(r); return false; }
+        return true;
+      });
+      szikrak = szikrak.filter(function (p) {
+        p.vx *= 0.985; p.vy = p.vy * 0.985 + 110 * dt;
+        p.x += p.vx * dt; p.y += p.vy * dt; p.elet -= dt * 0.7;
+        if (p.elet <= 0) return false;
+        ctx.globalAlpha = Math.min(1, p.elet * 1.4);
+        ctx.fillStyle = p.szin; ctx.beginPath(); ctx.arc(p.x, p.y, p.m, 0, 7); ctx.fill();
+        return true;
+      });
+      ctx.globalAlpha = 1;
+      if (kilott < OSSZES || raketak.length || szikrak.length) requestAnimationFrame(lep);
+      else { window.removeEventListener("resize", meret); cv.remove(); }
+    }
+    requestAnimationFrame(lep);
+  }
   function familyCard(group, animate) {
     var card = document.createElement("section");
     card.className = "family" + (animate ? " animate" : "");
@@ -445,7 +501,10 @@
       }
     }
     maiKer();
-    setTimeout(function () { openDialog(true); }, 1100);
+    /* Újév napján a tűzijáték előbb látszódjon, csak utána jön az eredményablak */
+    var ujevi = won && puzzle && String(puzzle.id) === TUZIJATEK_ID;
+    if (ujevi) setTimeout(tuzijatek, 600);
+    setTimeout(function () { openDialog(true); }, ujevi ? 4300 : 1100);
   }
 
   /* ---------- szövegek ---------- */
