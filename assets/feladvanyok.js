@@ -955,5 +955,15 @@ window.FELADVANYOK = [
       { "level": 3, "title": "Ókori római tisztségek", "words": ["Konzul", "Cenzor", "Diktátor", "Tribunus"] },
       { "level": 4, "title": "Több szóból összevont szavak", "words": ["Motel", "Szmog", "Pixel", "Modem"], "note": "Motel: motor + hotel; szmog: smoke + fog; pixel: picture + element; modem: modulátor + demodulátor" }
     ]
+  },
+  {
+    "id": "rsz-095",
+    "start": "2026-12-27",
+    "groups": [
+      { "level": 1, "title": "Hungarikumok", "words": ["Pick szalámi", "Unicum", "Tokaji aszú", "Herendi porcelán"] },
+      { "level": 2, "title": "Kanóca van, azzal gyújtjuk meg", "words": ["Dinamit", "Petárda", "Mécses", "Olajlámpa"] },
+      { "level": 3, "title": "Munkácsy Mihály festményei", "words": ["Ásító inas", "Siralomház", "Milton", "Golgota"], "note": "Teljes cím: A vak Milton" },
+      { "level": 4, "title": "Híres hajók", "words": ["Titanic", "Bounty", "Beagle", "Fekete Gyöngy"], "note": "Beagle: Darwin hajója; Fekete Gyöngy: A Karib-tenger kalózai" }
+    ]
   }
 ];
