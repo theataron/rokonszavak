@@ -965,5 +965,15 @@ window.FELADVANYOK = [
       { "level": 3, "title": "Munkácsy Mihály festményei", "words": ["Ásító inas", "Siralomház", "Milton", "Golgota"], "note": "Teljes cím: A vak Milton" },
       { "level": 4, "title": "Híres hajók", "words": ["Titanic", "Bounty", "Beagle", "Fekete Gyöngy"], "note": "Beagle: Darwin hajója; Fekete Gyöngy: A Karib-tenger kalózai" }
     ]
+  },
+  {
+    "id": "rsz-096",
+    "start": "2026-12-28",
+    "groups": [
+      { "level": 1, "title": "Budapesti terek", "words": ["Széna", "Kálvin", "Hősök", "Bem"] },
+      { "level": 2, "title": "A közepén lyuk van", "words": ["Mentőöv", "Hanglemez", "Alátét", "Kulcskarika"] },
+      { "level": 3, "title": "Főváros, de nem az ország legnagyobb városa", "words": ["Canberra", "Ottawa", "Ankara", "Bern"] },
+      { "level": 4, "title": "A mikroszkóp részei", "words": ["Okulár", "Revolver", "Tubus", "Kondenzor"] }
+    ]
   }
 ];
