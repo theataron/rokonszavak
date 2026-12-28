@@ -975,5 +975,15 @@ window.FELADVANYOK = [
       { "level": 3, "title": "Főváros, de nem az ország legnagyobb városa", "words": ["Canberra", "Ottawa", "Ankara", "Bern"] },
       { "level": 4, "title": "A mikroszkóp részei", "words": ["Okulár", "Revolver", "Tubus", "Kondenzor"] }
     ]
+  },
+  {
+    "id": "rsz-097",
+    "start": "2026-12-29",
+    "groups": [
+      { "level": 1, "title": "Magyar népdalok", "words": ["Tavaszi szél", "Kis kece lányom", "Érik a szőlő", "Megy a gőzös"] },
+      { "level": 2, "title": "Tizenegyen játszanak egy csapatból a pályán", "words": ["Foci", "Krikett", "Gyeplabda", "Amerikai futball"] },
+      { "level": 3, "title": "Kakukktojások: nem onnan származik, ahonnan a neve sugallja", "words": ["Hawaii pizza", "Arab számok", "Spanyolnátha", "Hollandi mártás"], "note": "A Hawaii pizzát Kanadában, a hollandi mártást Franciaországban találták ki, az arab számok Indiából erednek, a spanyolnátha nem Spanyolországból indult" },
+      { "level": 4, "title": "Sörfajták", "words": ["Láger", "Porter", "Stout", "Pilseni"] }
+    ]
   }
 ];
