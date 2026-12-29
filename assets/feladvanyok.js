@@ -985,5 +985,15 @@ window.FELADVANYOK = [
       { "level": 3, "title": "Kakukktojások: nem onnan származik, ahonnan a neve sugallja", "words": ["Hawaii pizza", "Arab számok", "Spanyolnátha", "Hollandi mártás"], "note": "A Hawaii pizzát Kanadában, a hollandi mártást Franciaországban találták ki, az arab számok Indiából erednek, a spanyolnátha nem Spanyolországból indult" },
       { "level": 4, "title": "Sörfajták", "words": ["Láger", "Porter", "Stout", "Pilseni"] }
     ]
+  },
+  {
+    "id": "rsz-098",
+    "start": "2026-12-30",
+    "groups": [
+      { "level": 1, "title": "Társasjátékok", "words": ["Activity", "Monopoly", "Dixit", "Rizikó"] },
+      { "level": 2, "title": "Postai szolgáltatások", "words": ["Ajánlott", "Utánvét", "Expressz", "Poste restante"] },
+      { "level": 3, "title": "A Rákóczi-szabadságharchoz kötődik", "words": ["Kuruc", "Labanc", "Ónod", "Rodostó"] },
+      { "level": 4, "title": "Elektronikai alkatrészek", "words": ["Ellenállás", "Tekercs", "Relé", "Chip"] }
+    ]
   }
 ];
