@@ -995,5 +995,15 @@ window.FELADVANYOK = [
       { "level": 3, "title": "A Rákóczi-szabadságharchoz kötődik", "words": ["Kuruc", "Labanc", "Ónod", "Rodostó"] },
       { "level": 4, "title": "Elektronikai alkatrészek", "words": ["Ellenállás", "Tekercs", "Relé", "Chip"] }
     ]
+  },
+  {
+    "id": "rsz-099",
+    "start": "2026-12-31",
+    "groups": [
+      { "level": 1, "title": "Szilveszter éjjelén", "words": ["Ólomöntés", "Pezsgő", "Tűzijáték", "Himnusz"] },
+      { "level": 2, "title": "Ragacsos oldala van", "words": ["Bélyeg", "Sebtapasz", "Matrica", "Légypapír"] },
+      { "level": 3, "title": "Naptárrendszerek", "words": ["Gergely", "Julián", "Maja", "Kínai"] },
+      { "level": 4, "title": "Tizenkettő van belőle (a hagyomány szerint)", "words": ["Apostol", "Hónap", "Csillagjegy", "Dühös ember"], "note": "A Tizenkét dühös ember a filmklasszikus címe" }
+    ]
   }
 ];
