@@ -1005,5 +1005,15 @@ window.FELADVANYOK = [
       { "level": 3, "title": "Naptárrendszerek", "words": ["Gergely", "Julián", "Maja", "Kínai"] },
       { "level": 4, "title": "Tizenkettő van belőle (a hagyomány szerint)", "words": ["Apostol", "Hónap", "Csillagjegy", "Dühös ember"], "note": "A Tizenkét dühös ember a filmklasszikus címe" }
     ]
+  },
+  {
+    "id": "rsz-100",
+    "start": "2027-01-01",
+    "groups": [
+      { "level": 1, "title": "Az ÚJ rokon értelmű szavai", "words": ["Friss", "Korszerű", "Modern", "Naprakész"] },
+      { "level": 2, "title": "Újév napján kerülni kell a néphit szerint", "words": ["Szárnyas", "Mosás", "Sírás", "Veszekedés"], "note": "Aki szárnyast eszik, elkaparja a szerencséjét; ahogy az újév napja telik, úgy telik az egész év" },
+      { "level": 3, "title": "Japánhoz kötődik", "words": ["Szusi", "Kimonó", "Szamuráj", "Origami"] },
+      { "level": 4, "title": "Az újjászületés jelképei", "words": ["Főnix", "Lótusz", "Lepke", "Kígyó"] }
+    ]
   }
 ];
