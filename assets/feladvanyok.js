@@ -1015,5 +1015,15 @@ window.FELADVANYOK = [
       { "level": 3, "title": "Japánhoz kötődik", "words": ["Szusi", "Kimonó", "Szamuráj", "Origami"] },
       { "level": 4, "title": "Az újjászületés jelképei", "words": ["Főnix", "Lótusz", "Lepke", "Kígyó"] }
     ]
+  },
+  {
+    "id": "rsz-101",
+    "start": "2027-01-02",
+    "groups": [
+      { "level": 1, "title": "A moziban", "words": ["Vetítő", "Popcorn", "Előzetes", "Stáblista"] },
+      { "level": 2, "title": "Az építkezésen", "words": ["Vakolat", "Állvány", "Malter", "Sitt"] },
+      { "level": 3, "title": "Egyetemi kifejezések", "words": ["Index", "Szigorlat", "Kredit", "Kollokvium"] },
+      { "level": 4, "title": "Állatcsoportok nevei", "words": ["Konda", "Ménes", "Raj", "Falka"] }
+    ]
   }
 ];
