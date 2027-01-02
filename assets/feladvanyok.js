@@ -1025,5 +1025,15 @@ window.FELADVANYOK = [
       { "level": 3, "title": "Egyetemi kifejezések", "words": ["Index", "Szigorlat", "Kredit", "Kollokvium"] },
       { "level": 4, "title": "Állatcsoportok nevei", "words": ["Konda", "Ménes", "Raj", "Falka"] }
     ]
+  },
+  {
+    "id": "rsz-102",
+    "start": "2027-01-03",
+    "groups": [
+      { "level": 1, "title": "Sajtfajták", "words": ["Gouda", "Feta", "Camembert", "Ricotta"] },
+      { "level": 2, "title": "Gyógyszerformák", "words": ["Drazsé", "Kapszula", "Szirup", "Tapasz"] },
+      { "level": 3, "title": "Petőfi Sándor versei", "words": ["Az alföld", "A Tisza", "Fa leszek, ha...", "A puszta, télen"] },
+      { "level": 4, "title": "Fejtörők és rejtvényjátékok", "words": ["Rébusz", "Szudoku", "Barkochba", "Akasztófa"] }
+    ]
   }
 ];
